@@ -15,7 +15,7 @@
     "reincidenciaReferencia": 5,
     "proximidadePadrao": "Ponto de ônibus",
     "pesosProximidade": {
-      "Estação SuperVia": 40,
+      "Estação TrensRJ": 40,
       "Estação Metrô": 40,
       "Terminal BRT": 40,
       "Ponto de ônibus": 30,
@@ -184,7 +184,7 @@
       "diasEmAberto": 74,
       "indiceRiscoRegiao": 82,
       "proximidades": [
-        "Estação SuperVia",
+        "Estação TrensRJ",
         "Ponto de ônibus"
       ],
       "reincidencia": 5,
@@ -221,7 +221,7 @@
       "diasEmAberto": 56,
       "indiceRiscoRegiao": 70,
       "proximidades": [
-        "Estação SuperVia",
+        "Estação TrensRJ",
         "Escola noturna"
       ],
       "reincidencia": 4,
@@ -258,7 +258,7 @@
       "diasEmAberto": 91,
       "indiceRiscoRegiao": 76,
       "proximidades": [
-        "Estação SuperVia"
+        "Estação TrensRJ"
       ],
       "reincidencia": 6,
       "faixaHorariaCritica": "18h–23h",
@@ -276,7 +276,7 @@
       "diasEmAberto": 27,
       "indiceRiscoRegiao": 58,
       "proximidades": [
-        "Estação SuperVia",
+        "Estação TrensRJ",
         "Ponto de ônibus"
       ],
       "reincidencia": 2,
@@ -331,7 +331,7 @@
       "diasEmAberto": 33,
       "indiceRiscoRegiao": 60,
       "proximidades": [
-        "Estação SuperVia",
+        "Estação TrensRJ",
         "Ponto de ônibus"
       ],
       "reincidencia": 2,
@@ -350,7 +350,7 @@
       "diasEmAberto": 63,
       "indiceRiscoRegiao": 79,
       "proximidades": [
-        "Estação SuperVia",
+        "Estação TrensRJ",
         "Ponto de ônibus"
       ],
       "reincidencia": 4,
@@ -388,7 +388,7 @@
       "diasEmAberto": 35,
       "indiceRiscoRegiao": 66,
       "proximidades": [
-        "Estação SuperVia",
+        "Estação TrensRJ",
         "Escola noturna"
       ],
       "reincidencia": 3,
@@ -425,7 +425,7 @@
       "diasEmAberto": 88,
       "indiceRiscoRegiao": 81,
       "proximidades": [
-        "Estação SuperVia",
+        "Estação TrensRJ",
         "Ponto de ônibus"
       ],
       "reincidencia": 6,
@@ -552,7 +552,7 @@
       "diasEmAberto": 67,
       "indiceRiscoRegiao": 77,
       "proximidades": [
-        "Estação SuperVia",
+        "Estação TrensRJ",
         "Ponto de ônibus"
       ],
       "reincidencia": 5,
@@ -571,7 +571,7 @@
       "diasEmAberto": 58,
       "indiceRiscoRegiao": 75,
       "proximidades": [
-        "Estação SuperVia",
+        "Estação TrensRJ",
         "Ponto de ônibus"
       ],
       "reincidencia": 4,
@@ -609,7 +609,7 @@
       "diasEmAberto": 44,
       "indiceRiscoRegiao": 68,
       "proximidades": [
-        "Estação SuperVia"
+        "Estação TrensRJ"
       ],
       "reincidencia": 3,
       "faixaHorariaCritica": "18h–23h",

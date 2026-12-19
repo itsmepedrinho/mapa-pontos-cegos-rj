@@ -6,7 +6,7 @@
 
 Escolhi um problema de Segurança Pública que passa por algo aparentemente simples: **a manutenção da cidade**. Poste apagado, passarela escura, ponto de ônibus isolado ou terreno sem visibilidade mudam a experiência de quem caminha à noite, principalmente no trecho entre a estação de trem, metrô ou ponto de ônibus e casa.
 
-A motivação vem da observação do dia a dia de quem depende do transporte público no Rio de Janeiro, como eu, que uso o trem da TrensRJ (antiga SuperVia) no trajeto diário. Em horários de saída do trabalho ou de cursos noturnos, um trecho mal iluminado pesa na sensação de segurança, mesmo quando o problema poderia ser resolvido com manutenção.
+A motivação vem da observação do dia a dia de quem depende do transporte público no Rio de Janeiro, como eu, que uso o trem da TrensRJ no trajeto diário. Em horários de saída do trabalho ou de cursos noturnos, um trecho mal iluminado pesa na sensação de segurança, mesmo quando o problema poderia ser resolvido com manutenção.
 
 No Rio de Janeiro, as solicitações de manutenção da iluminação pública são feitas por meio da Central de Atendimento 1746, e entre os serviços estão o reparo de luminária e o reparo de poste alto apagado, conforme a referência B4. Os chamados feitos ao 1746 também são publicados como dados abertos no Data.Rio, conforme a referência B3. Isso mostra que existe uma demanda registrada de zeladoria, mas a ordem de atendimento de uma fila não considera, necessariamente, o **contexto de segurança** de cada local.
 
@@ -66,7 +66,7 @@ Os 24 pontos iniciais aparecem em 20 bairros; o catálogo tem 21 bairros porque 
 | --- | --- | --- |
 | Tempo sem manutenção / iluminação | mín(dias em aberto ÷ 90; 1) × 100 | 30% |
 | Índice contextual de risco da região | escala sintética de 0 a 100 | 30% |
-| Exposição / fluxo noturno | soma das proximidades: Estação SuperVia, Estação Metrô ou Terminal BRT = 40 cada; Ponto de ônibus = 30; Escola noturna = 30; Hospital / unidade de saúde = 20; limitado a 100 | 25% |
+| Exposição / fluxo noturno | soma das proximidades: Estação TrensRJ, Estação Metrô ou Terminal BRT = 40 cada; Ponto de ônibus = 30; Escola noturna = 30; Hospital / unidade de saúde = 20; limitado a 100 | 25% |
 | Reincidência de chamados | mín(chamados repetidos ÷ 5; 1) × 100 | 15% |
 
 Níveis pelo score exibido (uma casa decimal): **Crítico** ≥ 75, **Alto** de 50 a menos de 75, **Moderado** abaixo de 50. No simulador, os valores dos controles são normalizados para somar 100%, então o avaliador pode testar cenários como "priorizar apenas o tempo em aberto" e comparar o resultado.

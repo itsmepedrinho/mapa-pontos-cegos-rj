@@ -44,8 +44,10 @@ test("modal contém o foco nos dois sentidos, fecha com Escape e avisa se não c
   await expect(abrir).toBeFocused();
   await abrir.click();
   await expect(page.getByRole("checkbox", { name: "Ponto de ônibus" })).toBeChecked();
+  await page.getByRole("checkbox", { name: "Estação TrensRJ" }).check();
   await adicionar.click();
   await expect(page.locator("#kpi-total")).toHaveText("25");
+  await expect(page.locator("#detalhe-conteudo")).toContainText("Estação TrensRJ");
   await expect(page.locator("#aviso-simulacao")).toContainText("Não foi possível salvar");
   await page.getByRole("button", { name: "Limpar simulação" }).click();
   await expect(page.locator("#kpi-total")).toHaveText("24");
