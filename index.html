@@ -208,10 +208,10 @@
           <h3>1. Como o Score de Risco é calculado</h3>
           <p>Cada fator é convertido para uma escala de 0 a 100 e combinado por média ponderada:</p>
           <ul>
-            <li><strong>Tempo</strong> = mín(dias em aberto ÷ <span id="metodo-dias">—</span>; 1) × 100</li>
+            <li><strong>Tempo</strong> = (dias em aberto ÷ <span id="metodo-dias">—</span>) × 100, limitado a 100</li>
             <li><strong>Risco da região</strong> = índice contextual sintético de 0 a 100</li>
             <li><strong>Exposição noturna</strong> = soma dos pesos de proximidade (<span id="metodo-proximidades">—</span>), limitada a 100</li>
-            <li><strong>Reincidência</strong> = mín(chamados repetidos ÷ <span id="metodo-reincidencia">—</span>; 1) × 100</li>
+            <li><strong>Reincidência</strong> = (chamados repetidos ÷ <span id="metodo-reincidencia">—</span>) × 100, limitado a 100</li>
           </ul>
           <p>Pesos padrão: <span id="metodo-pesos">—</span>. Níveis pelo score exibido: <strong>Crítico</strong> ≥ 75, <strong>Alto</strong> de 50 a menos de 75, <strong>Moderado</strong> abaixo de 50.</p>
         </article>

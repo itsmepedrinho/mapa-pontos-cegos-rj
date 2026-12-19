@@ -64,10 +64,10 @@ Os 24 pontos iniciais aparecem em 20 bairros; o catálogo tem 21 bairros porque 
 
 | Fator | Como é convertido para 0–100 | Peso padrão |
 | --- | --- | --- |
-| Tempo sem manutenção / iluminação | mín(dias em aberto ÷ 90; 1) × 100 | 30% |
+| Tempo sem manutenção / iluminação | (dias em aberto ÷ 90) × 100, limitado a 100 | 30% |
 | Índice contextual de risco da região | escala sintética de 0 a 100 | 30% |
 | Exposição / fluxo noturno | soma das proximidades: Estação TrensRJ, Estação Metrô ou Terminal BRT = 40 cada; Ponto de ônibus = 30; Escola noturna = 30; Hospital / unidade de saúde = 20; limitado a 100 | 25% |
-| Reincidência de chamados | mín(chamados repetidos ÷ 5; 1) × 100 | 15% |
+| Reincidência de chamados | (chamados repetidos ÷ 5) × 100, limitado a 100 | 15% |
 
 Níveis pelo score exibido (uma casa decimal): **Crítico** ≥ 75, **Alto** de 50 a menos de 75, **Moderado** abaixo de 50. No simulador, os valores dos controles são normalizados para somar 100%, então o avaliador pode testar cenários como "priorizar apenas o tempo em aberto" e comparar o resultado.
 
