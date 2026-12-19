@@ -2,7 +2,7 @@
 
 [← Apresentação do projeto](../README.md)
 
-## 1. O que motivou você a fazer esse projeto?
+## 1. O que me motivou a fazer esse projeto?
 
 Escolhi um problema de Segurança Pública que passa por algo aparentemente simples: **a manutenção da cidade**. Poste apagado, passarela escura, ponto de ônibus isolado ou terreno sem visibilidade mudam a experiência de quem caminha à noite, principalmente no trecho entre a estação de trem, metrô ou ponto de ônibus e casa.
 
