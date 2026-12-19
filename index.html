@@ -6,10 +6,8 @@
   <meta name="description" content="Mapa de Pontos Cegos RJ — zeladoria priorizada por risco. Demonstração com dados fictícios para o Hackathon de Natal — Papo de Dev RJ · 2026." />
   <meta name="theme-color" content="#0f172a" />
   <title>Mapa de Pontos Cegos RJ — Zeladoria Priorizada por Risco</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.2.8/standard.css" integrity="sha256-kMOT4rSV7PA5RjM0jLlTb6cDvYsIJa+pSfQimOPEg4Q=" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ccircle cx='32' cy='28' r='14' fill='%23f59e0b'/%3E%3Cpath d='M32 40v14' stroke='%23f59e0b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
 </head>
@@ -50,22 +48,27 @@
         <p>Poste apagado, passarela escura e ponto de ônibus isolado aumentam a sensação de insegurança de quem volta para casa à noite. Esta ferramenta cruza <strong>tempo sem manutenção</strong>, <strong>contexto de risco da região</strong>, <strong>fluxo noturno</strong> e <strong>reincidência</strong> para ordenar os pontos de zeladoria que merecem atenção prioritária — com uma fórmula aberta que qualquer pessoa pode auditar e ajustar.</p>
       </div>
       <div class="intro-actions">
-        <button type="button" class="btn btn-primary" id="btn-abrir-simulacao">
+        <a class="btn btn-primary" href="#ranking">Ver prioridades</a>
+        <button type="button" class="btn btn-ghost" id="btn-abrir-simulacao" disabled>
           <span aria-hidden="true">＋</span> Simular ponto cego (demo local)
         </button>
-        <button type="button" class="btn btn-ghost" id="btn-resetar-simulacao" hidden>Resetar simulação</button>
+        <button type="button" class="btn btn-ghost" id="btn-resetar-simulacao" hidden>Limpar simulação</button>
+        <a class="btn btn-ghost" href="https://www.1746.rio/">Acessar Central 1746</a>
       </div>
     </section>
 
     <div id="aviso-simulacao" class="sim-notice" hidden role="status"></div>
-    <div id="erro-carregamento" class="error-box" hidden role="alert"></div>
+    <div id="erro-carregamento" class="error-box" hidden>
+      <p role="alert">Não foi possível carregar os dados de demonstração. Verifique a conexão e tente novamente.</p>
+      <button type="button" class="btn btn-ghost" id="btn-tentar-novamente">Tentar novamente</button>
+    </div>
 
     <!-- KPIs -->
     <section class="kpi-grid" aria-label="Indicadores do recorte atual">
       <article class="kpi">
         <p class="kpi-label">Pontos no recorte</p>
         <p class="kpi-value" id="kpi-total">—</p>
-        <p class="kpi-hint" id="kpi-total-hint">de 24 pontos fictícios</p>
+        <p class="kpi-hint" id="kpi-total-hint">pontos fictícios no mapa</p>
       </article>
       <article class="kpi kpi-critico">
         <p class="kpi-label">Críticos (Score ≥ 75)</p>
@@ -73,12 +76,12 @@
         <p class="kpi-hint" id="kpi-criticos-hint">no recorte filtrado</p>
       </article>
       <article class="kpi">
-        <p class="kpi-label">Tempo médio sem iluminação</p>
+        <p class="kpi-label">Tempo médio em aberto</p>
         <p class="kpi-value"><span id="kpi-dias">—</span> <small>dias</small></p>
         <p class="kpi-hint">média de dias em aberto no recorte</p>
       </article>
       <article class="kpi kpi-impacto">
-        <p class="kpi-label">Impacto estimado · Top 5</p>
+        <p class="kpi-label">Concentração de score · Top 5</p>
         <p class="kpi-value"><span id="kpi-impacto">—</span><small>%</small></p>
         <p class="kpi-hint">do score acumulado do recorte concentrado nos 5 primeiros</p>
       </article>
@@ -100,7 +103,7 @@
         <select id="filtro-nivel">
           <option value="">Todos os níveis</option>
           <option value="critico">Crítico (≥ 75)</option>
-          <option value="alto">Alto (50–74)</option>
+          <option value="alto">Alto (50 a &lt; 75)</option>
           <option value="moderado">Moderado (&lt; 50)</option>
         </select>
       </div>
@@ -109,7 +112,7 @@
         <input type="search" id="filtro-busca" placeholder="Bairro, tipo, referência…" autocomplete="off" />
       </div>
       <div class="filter-actions">
-        <button type="button" class="btn btn-ghost" id="btn-limpar-filtros">Limpar filtros</button>
+        <button type="button" class="btn btn-ghost" id="btn-limpar-filtros" disabled>Limpar filtros</button>
       </div>
     </section>
 
@@ -120,7 +123,7 @@
           <h2>Mapa de urgência</h2>
           <ul class="legend" aria-label="Legenda de urgência">
             <li><span class="dot dot-critico"></span>Crítico ≥ 75</li>
-            <li><span class="dot dot-alto"></span>Alto 50–74</li>
+            <li><span class="dot dot-alto"></span>Alto 50 a &lt; 75</li>
             <li><span class="dot dot-moderado"></span>Moderado &lt; 50</li>
             <li><span class="dot dot-simulado"></span>Simulado (demo)</li>
           </ul>
@@ -129,9 +132,9 @@
         <p class="map-foot">Coordenadas aproximadas de região/corredor. Clique em um marcador para ver como o score foi calculado.</p>
       </div>
 
-      <aside class="card detail-card" id="painel-detalhe" aria-labelledby="detalhe-title" aria-live="polite">
+      <aside class="card detail-card" id="painel-detalhe" aria-labelledby="detalhe-title" tabindex="-1">
         <h2 id="detalhe-title">Detalhamento do score</h2>
-        <div id="detalhe-conteudo">
+        <div id="detalhe-conteudo" aria-live="polite">
           <p class="empty-state">Selecione um ponto no mapa ou no ranking para ver a composição do Score de Risco.</p>
         </div>
       </aside>
@@ -144,39 +147,25 @@
           <h2 id="pesos-title">Simulador de pesos do Score de Risco</h2>
           <p class="muted">Ajuste a importância de cada fator. Os pesos são normalizados automaticamente para somar 100%, e o mapa, os indicadores e o ranking recalculam na hora.</p>
         </div>
-        <button type="button" class="btn btn-ghost" id="btn-restaurar-pesos">Restaurar pesos padrão</button>
+        <button type="button" class="btn btn-ghost" id="btn-restaurar-pesos" disabled>Restaurar pesos padrão</button>
       </div>
 
       <div class="formula" aria-label="Fórmula do score">
         <span class="formula-label">Score (0–100) =</span>
-        <span><b id="fw-tempo">30%</b> × Tempo</span> +
-        <span><b id="fw-risco">30%</b> × Risco da região</span> +
-        <span><b id="fw-exposicao">25%</b> × Exposição noturna</span> +
-        <span><b id="fw-reincidencia">15%</b> × Reincidência</span>
+        <span><b id="fw-tempo">—</b> × Tempo</span> +
+        <span><b id="fw-risco">—</b> × Risco da região</span> +
+        <span><b id="fw-exposicao">—</b> × Exposição noturna</span> +
+        <span><b id="fw-reincidencia">—</b> × Reincidência</span>
       </div>
 
-      <div class="sliders">
+      <div class="sliders" id="controles-pesos"></div>
+      <template id="modelo-slider">
         <div class="slider">
-          <div class="slider-head"><label for="peso-tempo">Tempo sem manutenção / iluminação</label><output id="out-tempo" for="peso-tempo">30%</output></div>
-          <input type="range" id="peso-tempo" min="0" max="100" step="1" value="30" />
-          <p class="slider-hint">Dias em aberto (satura em 90 dias)</p>
+          <div class="slider-head"><label></label><output></output></div>
+          <input type="range" min="0" max="100" step="1" />
+          <p class="slider-hint"></p>
         </div>
-        <div class="slider">
-          <div class="slider-head"><label for="peso-risco">Índice contextual de risco da região</label><output id="out-risco" for="peso-risco">30%</output></div>
-          <input type="range" id="peso-risco" min="0" max="100" step="1" value="30" />
-          <p class="slider-hint">Escala sintética 0–100, inspirada em manchas agregadas</p>
-        </div>
-        <div class="slider">
-          <div class="slider-head"><label for="peso-exposicao">Exposição / fluxo noturno</label><output id="out-exposicao" for="peso-exposicao">25%</output></div>
-          <input type="range" id="peso-exposicao" min="0" max="100" step="1" value="25" />
-          <p class="slider-hint">Proximidade de estação, ponto de ônibus, escola noturna ou unidade de saúde</p>
-        </div>
-        <div class="slider">
-          <div class="slider-head"><label for="peso-reincidencia">Reincidência de chamados no local</label><output id="out-reincidencia" for="peso-reincidencia">15%</output></div>
-          <input type="range" id="peso-reincidencia" min="0" max="100" step="1" value="15" />
-          <p class="slider-hint">Chamados repetidos (satura em 5)</p>
-        </div>
-      </div>
+      </template>
       <p class="weights-status muted" id="pesos-status" aria-live="polite"></p>
     </section>
 
@@ -188,11 +177,11 @@
           <p class="muted" id="ranking-sub">Ordenado pelo Score de Risco atual.</p>
         </div>
         <div class="ranking-actions">
-          <button type="button" class="btn btn-ghost btn-sm" id="btn-alternar-ranking" aria-pressed="false">Mostrar todos</button>
-          <button type="button" class="btn btn-primary btn-sm" id="btn-exportar-csv">Exportar ranking (CSV)</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-alternar-ranking" aria-pressed="false" hidden>Mostrar todos</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-exportar-csv" disabled>Exportar ranking (CSV)</button>
         </div>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap" role="region" aria-labelledby="ranking-title" tabindex="0">
         <table class="ranking-table">
           <thead>
             <tr>
@@ -219,17 +208,17 @@
           <h3>1. Como o Score de Risco é calculado</h3>
           <p>Cada fator é convertido para uma escala de 0 a 100 e combinado por média ponderada:</p>
           <ul>
-            <li><strong>Tempo</strong> = mín(dias em aberto ÷ 90; 1) × 100</li>
+            <li><strong>Tempo</strong> = mín(dias em aberto ÷ <span id="metodo-dias">—</span>; 1) × 100</li>
             <li><strong>Risco da região</strong> = índice contextual sintético de 0 a 100</li>
-            <li><strong>Exposição noturna</strong> = soma dos pesos de proximidade (estação SuperVia/Metrô/BRT: 40; ponto de ônibus: 30; escola noturna: 30; hospital/unidade de saúde: 20), limitada a 100</li>
-            <li><strong>Reincidência</strong> = mín(chamados repetidos ÷ 5; 1) × 100</li>
+            <li><strong>Exposição noturna</strong> = soma dos pesos de proximidade (<span id="metodo-proximidades">—</span>), limitada a 100</li>
+            <li><strong>Reincidência</strong> = mín(chamados repetidos ÷ <span id="metodo-reincidencia">—</span>; 1) × 100</li>
           </ul>
-          <p>Pesos padrão: 30% tempo, 30% risco, 25% exposição e 15% reincidência. Níveis: <strong>Crítico</strong> ≥ 75, <strong>Alto</strong> de 50 a 74, <strong>Moderado</strong> abaixo de 50.</p>
+          <p>Pesos padrão: <span id="metodo-pesos">—</span>. Níveis pelo score exibido: <strong>Crítico</strong> ≥ 75, <strong>Alto</strong> de 50 a menos de 75, <strong>Moderado</strong> abaixo de 50.</p>
         </article>
         <article>
           <h3>2. Observação, hipótese e conclusão</h3>
           <ul>
-            <li><strong>Observação:</strong> problemas de zeladoria como falta de iluminação são solicitados pelos canais municipais, como a Central 1746.</li>
+            <li><strong>Observação:</strong> para solicitar um serviço real de zeladoria, use um canal oficial como a <a href="https://www.1746.rio/">Central 1746</a>.</li>
             <li><strong>Hipótese:</strong> um ponto sem manutenção há mais tempo, em região com maior histórico agregado de risco e com grande circulação noturna, merece ser avaliado antes.</li>
             <li><strong>Conclusão possível:</strong> o ranking é uma <em>sugestão de priorização</em> para apoiar a triagem. Ele não afirma que um local é perigoso nem mede criminalidade.</li>
           </ul>
@@ -239,7 +228,7 @@
           <ul>
             <li>Nenhum dado pessoal é coletado, armazenado ou transmitido; não há cadastro, formulário de denúncia nem rastreamento.</li>
             <li>Os pontos usam coordenadas aproximadas de região/corredor, nunca endereços residenciais ou nomes de pessoas.</li>
-            <li>A simulação de novo ponto é fictícia e fica salva apenas no <code>localStorage</code> do seu navegador.</li>
+            <li>A simulação de novos pontos é fictícia e fica apenas no seu navegador.</li>
             <li>Em uma versão futura com dados reais, a proposta é trabalhar apenas com dados agregados por área (CISP/AISP) e localização aproximada por raio ou <em>geohash</em>.</li>
           </ul>
         </article>
@@ -255,10 +244,10 @@
           <h3>5. Limitações atuais</h3>
           <ul>
             <li>Todos os dados exibidos são <strong>fictícios</strong>, criados manualmente para a demonstração; não representam chamados, ocorrências ou estatísticas reais.</li>
-            <li>Os pesos e limites de saturação (90 dias e 5 reincidências) são escolhas de projeto para a demonstração, não parâmetros oficiais.</li>
+            <li>Os pesos e limites de saturação são escolhas de projeto para a demonstração, não parâmetros oficiais.</li>
             <li>O índice contextual de risco é sintético e inspirado na ideia de manchas agregadas; não foi calculado a partir de microdados.</li>
             <li>A ferramenta não substitui vistoria técnica, critérios oficiais da prefeitura nem canais oficiais de atendimento.</li>
-            <li>O mapa depende de bibliotecas e imagens de mapa carregadas pela internet (Leaflet, OpenStreetMap/CARTO e fonte Inter).</li>
+            <li>O mapa usa Leaflet e imagens do OpenStreetMap carregadas pela internet. A fonte Inter também é carregada pela internet.</li>
           </ul>
         </article>
       </div>
@@ -268,23 +257,22 @@
   <footer class="site-footer">
     <div class="container">
       <p><strong>Mapa de Pontos Cegos RJ</strong> — projeto de Pedro Henrique Lemos Ferreira para o Hackathon de Natal — Papo de Dev RJ · 2026 (tema: Segurança Pública).</p>
-      <p class="muted small">Demonstração com dados fictícios. Projeto conceitual, sem vínculo oficial com a Prefeitura do Rio de Janeiro ou com o Instituto de Segurança Pública. Mapa: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a> · <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>.</p>
+      <p class="muted small">Demonstração com dados fictícios. Projeto conceitual, sem vínculo oficial com a Prefeitura do Rio de Janeiro ou com o Instituto de Segurança Pública. Mapa: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>.</p>
     </div>
   </footer>
 
   <!-- Modal de simulação -->
-  <div class="modal-backdrop" id="modal-simulacao" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+  <dialog class="modal" id="modal-simulacao" aria-labelledby="modal-title" aria-describedby="modal-desc">
       <div class="modal-head">
         <h2 id="modal-title">Simular ponto cego — demo local</h2>
         <button type="button" class="icon-btn" id="btn-fechar-modal" aria-label="Fechar">✕</button>
       </div>
-      <p class="sim-label" id="modal-desc"><strong>Simulação fictícia</strong> salva apenas no <code>localStorage</code> do seu navegador. Não envie nem digite denúncias reais ou dados pessoais — este campo não existe aqui de propósito.</p>
-      <form id="form-simulacao" novalidate>
+      <p class="sim-label" id="modal-desc"><strong>Simulação fictícia</strong> apenas no seu navegador. Para solicitações reais, use a Central 1746.</p>
+      <form id="form-simulacao">
         <div class="form-grid">
           <div class="form-field">
             <label for="sim-bairro">Bairro (região aproximada)</label>
-            <select id="sim-bairro" required></select>
+            <select id="sim-bairro" required autofocus></select>
           </div>
           <div class="form-field">
             <label for="sim-tipo">Tipo de problema de zeladoria</label>
@@ -308,14 +296,8 @@
               <option value="5">Alta (5 ou mais)</option>
             </select>
           </div>
-          <fieldset class="form-field form-wide">
+          <fieldset class="form-field form-wide" id="sim-proximidades">
             <legend>Proximidade (exposição / fluxo noturno)</legend>
-            <label class="check"><input type="checkbox" name="prox" value="Estação SuperVia" /> Estação SuperVia</label>
-            <label class="check"><input type="checkbox" name="prox" value="Estação Metrô" /> Estação Metrô</label>
-            <label class="check"><input type="checkbox" name="prox" value="Terminal BRT" /> Terminal BRT</label>
-            <label class="check"><input type="checkbox" name="prox" value="Ponto de ônibus" checked /> Ponto de ônibus</label>
-            <label class="check"><input type="checkbox" name="prox" value="Escola noturna" /> Escola noturna</label>
-            <label class="check"><input type="checkbox" name="prox" value="Hospital / unidade de saúde" /> Hospital / unidade de saúde</label>
           </fieldset>
           <div class="form-field form-wide">
             <label for="sim-faixa">Faixa horária crítica</label>
@@ -333,12 +315,11 @@
           <button type="submit" class="btn btn-primary">Adicionar ponto simulado</button>
         </div>
       </form>
-    </div>
-  </div>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="app.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -13,6 +13,7 @@
   "normalizacao": {
     "diasReferencia": 90,
     "reincidenciaReferencia": 5,
+    "proximidadePadrao": "Ponto de ônibus",
     "pesosProximidade": {
       "Estação SuperVia": 40,
       "Estação Metrô": 40,

@@ -54,9 +54,11 @@ O sistema é uma aplicação web estática que cruza quatro fatores de zeladoria
 3. Ao clicar em um ponto no mapa ou no ranking, o painel de detalhamento mostra a contribuição de cada fator.
 4. O avaliador pode ajustar os pesos no simulador, filtrar por zona, bairro, nível ou texto, e ver tudo recalcular.
 5. O ranking priorizado pode ser exportado em CSV.
-6. Opcionalmente, é possível simular um ponto fictício local e depois resetar a simulação.
+6. Opcionalmente, é possível simular um ponto fictício local e depois limpar a simulação.
 
-**Tecnologias e métodos:** usei HTML, CSS e JavaScript puros porque o site precisa ser publicado na HostGator como arquivos estáticos, sem backend nem etapa de build. O mapa usa a biblioteca Leaflet, uma biblioteca JavaScript de código aberto para mapas interativos (conforme a referência B7), com mapa base CARTO/OpenStreetMap. A escolha também facilita a avaliação: basta abrir o link publicado.
+**Tecnologias e métodos:** usei HTML, CSS e JavaScript puros porque o site precisa ser publicado na HostGator como arquivos estáticos, sem backend nem etapa de build. O mapa usa a biblioteca Leaflet, uma biblioteca JavaScript de código aberto para mapas interativos (conforme a referência B7), com mapa base do OpenStreetMap. A escolha também facilita a avaliação: basta abrir o link publicado.
+
+Os 24 pontos iniciais aparecem em 20 bairros; o catálogo tem 21 bairros porque inclui Santa Cruz como opção adicional no simulador.
 
 **Score de Risco (0 a 100):** média ponderada de quatro fatores, cada um convertido para a escala de 0 a 100:
 
@@ -64,10 +66,10 @@ O sistema é uma aplicação web estática que cruza quatro fatores de zeladoria
 | --- | --- | --- |
 | Tempo sem manutenção / iluminação | mín(dias em aberto ÷ 90; 1) × 100 | 30% |
 | Índice contextual de risco da região | escala sintética de 0 a 100 | 30% |
-| Exposição / fluxo noturno | soma das proximidades: estação TrensRJ/Metrô/BRT = 40; ponto de ônibus = 30; escola noturna = 30; hospital/unidade de saúde = 20; limitado a 100 | 25% |
+| Exposição / fluxo noturno | soma das proximidades: Estação SuperVia, Estação Metrô ou Terminal BRT = 40 cada; Ponto de ônibus = 30; Escola noturna = 30; Hospital / unidade de saúde = 20; limitado a 100 | 25% |
 | Reincidência de chamados | mín(chamados repetidos ÷ 5; 1) × 100 | 15% |
 
-Níveis: **Crítico** ≥ 75, **Alto** de 50 a 74, **Moderado** abaixo de 50. No simulador, os valores dos controles são normalizados para somar 100%, então o avaliador pode testar cenários como "priorizar apenas o tempo em aberto" e comparar o resultado.
+Níveis pelo score exibido (uma casa decimal): **Crítico** ≥ 75, **Alto** de 50 a menos de 75, **Moderado** abaixo de 50. No simulador, os valores dos controles são normalizados para somar 100%, então o avaliador pode testar cenários como "priorizar apenas o tempo em aberto" e comparar o resultado.
 
 **De onde vêm os dados e como foram criados:** todos os dados da aplicação são **fictícios**. Criei manualmente 24 pontos distribuídos em bairros reais do Rio de Janeiro (como Madureira, Oswaldo Cruz, Cascadura, Méier, Tijuca, Maracanã, Penha, Pavuna, Irajá, Centro, Lapa, Cidade Nova, Santo Cristo, Botafogo, Copacabana, Flamengo, Campo Grande, Bangu, Jacarepaguá e Realengo). Para cada ponto, defini um tipo de problema de zeladoria, dias em aberto, um índice sintético de risco da região, proximidades, reincidência, faixa horária crítica e um status fictício. As coordenadas são aproximadas, deslocadas a partir do centro da região ou de corredores próximos a estações, e as referências descrevem apenas o entorno ("saída da estação", "passarela de pedestres"), nunca endereços residenciais ou nomes de pessoas. Usei dados fictícios para respeitar as regras do evento, evitar qualquer dado pessoal e porque o objetivo da entrega é demonstrar o método de priorização, não medir a situação real de um local. Os dados fictícios não representam chamados, ocorrências ou estatísticas reais.
 

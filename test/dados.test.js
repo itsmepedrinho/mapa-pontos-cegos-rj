@@ -1,0 +1,39 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { normalizarBusca, validarBase, validarSimulados } from "../dados.js";
+import { csvCelula } from "../ranking.js";
+
+const base = JSON.parse(readFileSync(new URL("../data/pontos-cegos.json", import.meta.url), "utf8"));
+
+test("o JSON do repositório contém um catálogo e pontos válidos", () => {
+  assert.equal(validarBase(base), true);
+});
+
+test("rejeita base vazia, IDs duplicados, campos ausentes e coordenadas fora do Rio", () => {
+  assert.equal(validarBase(null), false);
+  assert.equal(validarBase({ ...base, pontos: [], meta: { ...base.meta, totalPontos: 0 } }), false);
+  const [primeiro, segundo, ...resto] = base.pontos;
+  for (const invalido of [{ ...primeiro, id: segundo.id }, { ...primeiro, status: undefined }, { ...primeiro, lat: 0 }]) {
+    assert.equal(validarBase({ ...base, pontos: [invalido, segundo, ...resto] }), false);
+  }
+});
+
+test("ignora simulações malformadas sem descartar os demais pontos válidos", () => {
+  const valido = { ...base.pontos[0], id: "SIM-01", simulado: true };
+  for (const campos of [
+    { diasEmAberto: "74" }, { diasEmAberto: 181 }, { reincidencia: -1 }, { indiceRiscoRegiao: 101 },
+    { lat: 0 }, { proximidades: ["constructor"] }, { proximidades: [null] },
+    { bairro: "Desconhecido" }, { id: base.pontos[0].id }, { simulado: false }
+  ]) {
+    assert.deepEqual(validarSimulados([{ ...valido, ...campos }, valido], base), [valido]);
+  }
+  assert.deepEqual(validarSimulados([valido, valido], base), [valido]);
+  assert.deepEqual(validarSimulados({}, base), []);
+});
+
+test("normaliza diacríticos e protege células CSV", () => {
+  assert.equal(normalizarBusca("Méier"), "meier");
+  for (const prefixo of ["=", "+", "-", "@", "\t", "\r", "\n"]) assert.equal(csvCelula(prefixo + "valor"), '"' + "'" + prefixo + 'valor"');
+  assert.equal(csvCelula('texto com "aspas"'), '"texto com ""aspas"""');
+});

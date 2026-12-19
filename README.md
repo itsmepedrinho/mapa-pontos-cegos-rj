@@ -10,6 +10,12 @@
 
 **Demo online (HostGator):** `[INSERIR LINK NA HOSTGATOR]` · **Documentação e pitch:** [docs/perguntas-projeto.md](docs/perguntas-projeto.md)
 
+![Mapa do Rio de Janeiro e detalhamento do score no desktop](docs/imagens/desktop.png)
+
+| Mapa no celular (390 px) | Ranking no celular (390 px) |
+| --- | --- |
+| ![Ruas e marcadores do mapa do Rio no celular](docs/imagens/mobile-mapa.png) | ![Ranking com rolagem horizontal dentro do cartão no celular](docs/imagens/mobile-ranking.png) |
+
 ---
 
 ## O problema e a proposta
@@ -24,12 +30,20 @@ O **Mapa de Pontos Cegos RJ** propõe priorizar a zeladoria pelo **Score de Risc
 
 ## Funcionalidades
 
-- **Mapa interativo do Rio de Janeiro (`Leaflet`):** 24 pontos fictícios em 20 bairros reais, com marcadores coloridos por urgência (**Crítico** ≥ 75, **Alto** 50–74 e **Moderado** < 50).
+- **Mapa interativo do Rio de Janeiro (`Leaflet`):** 24 pontos fictícios em 20 bairros reais, com marcadores coloridos pela urgência do score exibido (**Crítico** ≥ 75, **Alto** de 50 a menos de 75 e **Moderado** < 50).
 - **Score de Risco transparente:** ao clicar em qualquer ponto no mapa ou no ranking, um painel detalha exatamente quanto cada fator pesou na nota final.
 - **Simulador de pesos em tempo real:** 4 controles deslizantes (*tempo sem manutenção*, *risco contextual da região*, *exposição/fluxo noturno* e *reincidência*), normalizados automaticamente para 100%, que recalculam mapa, KPIs e ranking instantaneamente.
 - **Ranking priorizado e exportação CSV:** filtros por zona, bairro, nível de urgência e busca por texto, além de download em **CSV UTF-8 com BOM** (`;`) pronto para abrir no Excel.
-- **Simulação local (`localStorage`):** formulário identificado como demonstração fictícia para testar a entrada de um novo ponto no mapa e no ranking, com botão de reset para a base inicial.
+- **Simulação local:** formulário identificado como demonstração fictícia para testar a entrada de um novo ponto no mapa e no ranking, com opção de limpar a simulação.
 - **Metodologia e privacidade na própria tela:** explica a fórmula, o uso de coordenadas aproximadas e as limitações do protótipo.
+
+```mermaid
+flowchart LR
+    F["Tempo, risco contextual, exposição e reincidência"] --> N["Fatores na escala 0–100"]
+    N --> S["Soma ponderada"]
+    P["Pesos normalizados"] --> S
+    S --> U["Score exibido e nível de urgência"]
+```
 
 ---
 
@@ -47,6 +61,23 @@ Depois, abra `http://localhost:8000` no navegador.
 
 *(Use um servidor HTTP local em vez de abrir `index.html` por `file://`, para o navegador permitir a leitura do arquivo `data/pontos-cegos.json`.)*
 
+### Testes
+
+Com Node.js 22+, npm e Python 3:
+
+```bash
+npm ci
+npm test
+npx playwright install chromium
+npm run test:browser
+```
+
+O GitHub Actions executa os testes de cálculo e validação da base e os testes de navegador. Não há etapa de build.
+
+### Publicação na HostGator
+
+Envie apenas `index.html`, `styles.css`, os módulos JavaScript da aplicação (`app.js`, `dados.js`, `mapa.js`, `ranking.js`, `score.js`, `simulacao.js` e `ui.js`), `data/` e `.htaccess`. Não publique `.git/`, `docs/` nem arquivos de teste; mantenha o e-mail pessoal fora do repositório público. Confira os cabeçalhos HTTP depois da publicação; o `.htaccess` requer `mod_headers` e permissão para a diretiva `Header`.
+
 ---
 
 ## Estrutura do repositório
@@ -55,14 +86,24 @@ Depois, abra `http://localhost:8000` no navegador.
 .
 ├── index.html                      # Interface principal
 ├── styles.css                      # Estilos (tema escuro responsivo)
-├── app.js                          # Score de risco, mapa, filtros, CSV e simulação local
+├── app.js                          # Inicialização, estado e filtros
+├── dados.js                        # Validação da base e armazenamento
+├── mapa.js                         # Mapa Leaflet e reaproveitamento de marcadores
+├── ranking.js                      # Ranking, painel de detalhe e CSV
+├── score.js                        # Cálculo puro do score
+├── simulacao.js                    # Modal e formulário de simulação
+├── ui.js                           # Utilitários de interface
 ├── data/
 │   └── pontos-cegos.json           # Base fictícia (24 pontos e parâmetros padrão)
 ├── docs/
 │   ├── perguntas-projeto.md        # 4 perguntas obrigatórias, pitch e bibliografia (B1–B7)
 │   ├── email-submissao-rascunho.md # Rascunho do e-mail de submissão
-│   └── imagens/                    # Prints do pitch (opcional)
+│   └── imagens/                    # Capturas desktop e mobile
+├── test/                           # Testes Node.js e Playwright
+├── .github/workflows/testes.yml
+├── .htaccess
 ├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
@@ -71,7 +112,8 @@ Depois, abra `http://localhost:8000` no navegador.
 ## Tecnologias
 
 - **HTML5, CSS3 e JavaScript puro**
-- **[Leaflet 1.9.4](https://leafletjs.com/)** via CDN com SRI (referência B7) + tiles CARTO / © OpenStreetMap
+- **[Leaflet 1.9.4](https://leafletjs.com/)** via CDN com SRI (referência B7) + [tiles padrão © OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/)
+- **Inter**, fonte do catálogo Google Fonts via Fontsource, com versão fixada e SRI no CSS
 - **`localStorage`** para persistência local da simulação
 - **HostGator** para hospedagem estática
 
@@ -98,7 +140,7 @@ Depois, abra `http://localhost:8000` no navegador.
 | **Participante** | Pedro Henrique Lemos Ferreira — Analista de Sistemas Júnior (.NET / Web) |
 | **Tema / Formato** | Segurança Pública · Aplicação web estática publicada na HostGator |
 | **Aplicação online** | `[INSERIR LINK NA HOSTGATOR]` |
-| **Versão entregue (commit)** | `[INSERIR LINK DO COMMIT]` *(versão preservada de 21 a 25/12/2026)* |
+| **Versão no repositório** | [Branch main](https://github.com/itsmepedrinho/mapa-pontos-cegos-rj/tree/main) *(registre o commit exato no e-mail de submissão)* |
 | **Pitch** | Descritivo em [docs/perguntas-projeto.md](docs/perguntas-projeto.md) |
 | **Perfil para divulgação** | `[INSERIR LINK DO PERFIL]` |
 
@@ -108,5 +150,9 @@ Depois, abra `http://localhost:8000` no navegador.
 2. Clique em qualquer ponto no mapa ou no ranking para ver o **detalhamento do Score de Risco**.
 3. Ajuste os controles do **Simulador de pesos** (e depois clique em **Restaurar pesos padrão**).
 4. Teste os filtros por zona/bairro e clique em **Exportar ranking (CSV)**.
-5. Adicione um ponto em **Simular ponto cego (demo local)** e clique em **Resetar simulação**.
+5. Adicione um ponto em **Simular ponto cego (demo local)** e clique em **Limpar simulação**.
 6. Consulte as respostas completas e a bibliografia (`B1–B7`) em [docs/perguntas-projeto.md](docs/perguntas-projeto.md).
+
+## Licença
+
+Código sob a [Licença MIT](LICENSE). Os tiles e a atribuição do mapa seguem os termos do provedor.

@@ -1,0 +1,66 @@
+import { expect, test } from "@playwright/test";
+
+test.beforeEach(async ({ page }) => {
+  await page.route("https://tile.openstreetmap.org/**", (route) => route.abort());
+});
+
+test("390 px: só a tabela rola horizontalmente e o foco do ranking vai para o detalhe", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("#ranking-body tr")).toHaveCount(10);
+  const tabela = page.locator(".table-wrap");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  expect(await tabela.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+  await tabela.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => tabela.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  const ponto = page.locator(".rank-point").nth(1);
+  const id = await ponto.textContent();
+  await ponto.press("Enter");
+  await expect(page.locator("#painel-detalhe")).toBeFocused();
+  await expect(page.locator(".detail-id")).toHaveText(id);
+  await page.locator("#filtro-busca").fill("meier");
+  await expect(page.locator("#ranking-body")).toContainText("Méier");
+  await page.locator("#filtro-busca").fill("nenhum resultado");
+  await expect(page.locator("#ranking-vazio")).toBeVisible();
+  await expect(page.locator("#detalhe-conteudo .empty-state")).toBeVisible();
+});
+
+test("modal contém o foco nos dois sentidos, fecha com Escape e avisa se não consegue salvar", async ({ page }) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => { throw new DOMException("Quota exceeded", "QuotaExceededError"); };
+  });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const abrir = page.getByRole("button", { name: /Simular ponto cego/ });
+  const fechar = page.getByRole("button", { name: "Fechar", exact: true });
+  const adicionar = page.getByRole("button", { name: "Adicionar ponto simulado" });
+  await abrir.click();
+  await expect(page.locator("#sim-bairro")).toBeFocused();
+  await fechar.press("Shift+Tab");
+  await expect(adicionar).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(fechar).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(abrir).toBeFocused();
+  await abrir.click();
+  await expect(page.getByRole("checkbox", { name: "Ponto de ônibus" })).toBeChecked();
+  await adicionar.click();
+  await expect(page.locator("#kpi-total")).toHaveText("25");
+  await expect(page.locator("#aviso-simulacao")).toContainText("Não foi possível salvar");
+  await page.getByRole("button", { name: "Limpar simulação" }).click();
+  await expect(page.locator("#kpi-total")).toHaveText("24");
+});
+
+test("permite tentar novamente após receber uma base inválida", async ({ page }) => {
+  await page.route("**/data/pontos-cegos.json", (route) => route.fulfill({ json: {} }), { times: 1 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("alert")).toContainText("Não foi possível carregar os dados");
+  await page.getByRole("button", { name: "Tentar novamente" }).click();
+  await expect(page.locator("#kpi-total")).toHaveText("24");
+  await expect(page.getByRole("alert")).toBeHidden();
+  await expect(page.locator("#peso-tempo")).toHaveValue("30");
+  await page.locator("#peso-tempo").fill("100");
+  await expect(page.locator("#pesos-status")).toContainText("Pesos personalizados ativos");
+  await page.getByRole("button", { name: "Restaurar pesos padrão" }).click();
+  await expect(page.locator("#peso-tempo")).toHaveValue("30");
+});
