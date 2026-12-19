@@ -116,6 +116,10 @@ Envie apenas `index.html`, `styles.css`, os módulos JavaScript da aplicação (
 - **`localStorage`** para persistência local da simulação
 - **HostGator** para hospedagem estática
 
+### Uso de IA
+
+O projeto contou com assistência do Devin (agente de IA da Cognition AI) na revisão e refatoração do código, nas melhorias de acessibilidade, nos testes, na documentação e na conferência das regras do Hackathon. Pedro Henrique Lemos Ferreira definiu a ideia, os dados fictícios e as prioridades do projeto, e revisou e aprovou as alterações.
+
 ---
 
 ## Limitações e próximos passos

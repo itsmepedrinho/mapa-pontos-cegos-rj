@@ -97,6 +97,14 @@ Níveis pelo score exibido (uma casa decimal): **Crítico** ≥ 75, **Alto** de 
 >
 > Para medir o impacto, a proposta é acompanhar o tempo de atendimento dos 10 pontos mais críticos e os indicadores agregados da região antes e depois da priorização. Consertar primeiro onde mais gente passa no escuro é uma forma simples e concreta de cuidar da segurança pública.
 
+### Capturas de tela da demonstração
+
+![Mapa do Rio de Janeiro e detalhamento do score no desktop](imagens/desktop.png)
+
+| Mapa no celular (390 px) | Ranking no celular (390 px) |
+| --- | --- |
+| ![Ruas e marcadores do mapa do Rio no celular](imagens/mobile-mapa.png) | ![Ranking com rolagem horizontal dentro do cartão no celular](imagens/mobile-ranking.png) |
+
 ## Bibliografia
 
 ### B1 — Portal de Dados Abertos do Estado do Rio de Janeiro — conjuntos de dados da organização ISP
