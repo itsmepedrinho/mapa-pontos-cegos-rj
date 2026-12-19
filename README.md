@@ -97,7 +97,6 @@ Envie apenas `index.html`, `styles.css`, os módulos JavaScript da aplicação (
 │   └── pontos-cegos.json           # Base fictícia (24 pontos e parâmetros padrão)
 ├── docs/
 │   ├── perguntas-projeto.md        # 4 perguntas obrigatórias, pitch e bibliografia (B1–B7)
-│   ├── email-submissao-rascunho.md # Rascunho do e-mail de submissão
 │   └── imagens/                    # Capturas desktop e mobile
 ├── test/                           # Testes Node.js e Playwright
 ├── .github/workflows/testes.yml
