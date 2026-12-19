@@ -86,13 +86,13 @@ Níveis: **Crítico** ≥ 75, **Alto** de 50 a 74, **Moderado** abaixo de 50. No
 ## 4. Faça o pitch do seu projeto
 
 > Quem volta para casa à noite no Rio de Janeiro conhece a cena: a estação fica para trás, e o caminho até em casa passa por um poste apagado, uma passarela escura ou um ponto de ônibus isolado. Pedidos de manutenção de iluminação existem, mas a fila não diz quais pontos deixam mais pessoas expostas.
-
+>
 > O **Mapa de Pontos Cegos RJ** olha para a zeladoria como prevenção. Ele calcula um **Score de Risco de 0 a 100** para cada ponto, combinando quatro fatores: tempo sem manutenção, contexto de risco da região, fluxo noturno perto de estações, pontos de ônibus e escolas noturnas, e reincidência de chamados. O resultado aparece em um mapa por nível de urgência e em um ranking de prioridades para manutenção, que pode ser exportado em CSV para a equipe de zeladoria.
-
+>
 > O diferencial é a transparência: qualquer pessoa pode abrir um ponto e ver exatamente como o score foi calculado, e o avaliador pode ajustar os pesos e ver o ranking mudar na hora. Assim, a prioridade deixa de ser uma caixa-preta e vira uma conversa pública.
-
+>
 > A solução é para equipes de zeladoria e iluminação, gestores municipais e moradores que acompanham o bairro. Ela é um site estático, leve e fácil de replicar para outros bairros e cidades, bastando trocar a base de pontos. E respeita a privacidade: nesta demonstração todos os dados são fictícios, não há cadastro e nenhuma denúncia ou dado pessoal é coletado.
-
+>
 > Para medir o impacto, a proposta é acompanhar o tempo de atendimento dos 10 pontos mais críticos e os indicadores agregados da região antes e depois da priorização. Consertar primeiro onde mais gente passa no escuro é uma forma simples e concreta de cuidar da segurança pública.
 
 ## Bibliografia
