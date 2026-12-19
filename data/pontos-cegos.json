@@ -1,0 +1,619 @@
+{
+  "meta": {
+    "titulo": "Mapa de Pontos Cegos RJ — base fictícia de demonstração",
+    "aviso": "Todos os pontos, valores e status deste arquivo são FICTÍCIOS, criados manualmente para demonstração no Hackathon de Natal — Papo de Dev RJ · 2026. Não representam chamados, ocorrências ou estatísticas reais. As coordenadas são aproximadas de região/corredor (entorno de estações e vias), nunca endereços residenciais.",
+    "totalPontos": 24
+  },
+  "pesosPadrao": {
+    "tempo": 30,
+    "risco": 30,
+    "exposicao": 25,
+    "reincidencia": 15
+  },
+  "normalizacao": {
+    "diasReferencia": 90,
+    "reincidenciaReferencia": 5,
+    "pesosProximidade": {
+      "Estação SuperVia": 40,
+      "Estação Metrô": 40,
+      "Terminal BRT": 40,
+      "Ponto de ônibus": 30,
+      "Escola noturna": 30,
+      "Hospital / unidade de saúde": 20
+    }
+  },
+  "bairros": [
+    {
+      "nome": "Madureira",
+      "zona": "Zona Norte",
+      "lat": -22.8735,
+      "lng": -43.3385,
+      "indiceRiscoBase": 72
+    },
+    {
+      "nome": "Oswaldo Cruz",
+      "zona": "Zona Norte",
+      "lat": -22.871,
+      "lng": -43.3565,
+      "indiceRiscoBase": 66
+    },
+    {
+      "nome": "Cascadura",
+      "zona": "Zona Norte",
+      "lat": -22.8795,
+      "lng": -43.326,
+      "indiceRiscoBase": 64
+    },
+    {
+      "nome": "Méier",
+      "zona": "Zona Norte",
+      "lat": -22.9018,
+      "lng": -43.2805,
+      "indiceRiscoBase": 60
+    },
+    {
+      "nome": "Tijuca",
+      "zona": "Zona Norte",
+      "lat": -22.925,
+      "lng": -43.233,
+      "indiceRiscoBase": 52
+    },
+    {
+      "nome": "Maracanã",
+      "zona": "Zona Norte",
+      "lat": -22.9122,
+      "lng": -43.2302,
+      "indiceRiscoBase": 55
+    },
+    {
+      "nome": "Penha",
+      "zona": "Zona Norte",
+      "lat": -22.8425,
+      "lng": -43.279,
+      "indiceRiscoBase": 68
+    },
+    {
+      "nome": "Pavuna",
+      "zona": "Zona Norte",
+      "lat": -22.807,
+      "lng": -43.365,
+      "indiceRiscoBase": 74
+    },
+    {
+      "nome": "Irajá",
+      "zona": "Zona Norte",
+      "lat": -22.832,
+      "lng": -43.327,
+      "indiceRiscoBase": 65
+    },
+    {
+      "nome": "Centro",
+      "zona": "Centro",
+      "lat": -22.9035,
+      "lng": -43.1775,
+      "indiceRiscoBase": 70
+    },
+    {
+      "nome": "Lapa",
+      "zona": "Centro",
+      "lat": -22.913,
+      "lng": -43.18,
+      "indiceRiscoBase": 67
+    },
+    {
+      "nome": "Cidade Nova",
+      "zona": "Centro",
+      "lat": -22.9105,
+      "lng": -43.201,
+      "indiceRiscoBase": 58
+    },
+    {
+      "nome": "Santo Cristo",
+      "zona": "Centro",
+      "lat": -22.898,
+      "lng": -43.196,
+      "indiceRiscoBase": 62
+    },
+    {
+      "nome": "Botafogo",
+      "zona": "Zona Sul",
+      "lat": -22.951,
+      "lng": -43.184,
+      "indiceRiscoBase": 48
+    },
+    {
+      "nome": "Copacabana",
+      "zona": "Zona Sul",
+      "lat": -22.971,
+      "lng": -43.186,
+      "indiceRiscoBase": 50
+    },
+    {
+      "nome": "Flamengo",
+      "zona": "Zona Sul",
+      "lat": -22.9325,
+      "lng": -43.176,
+      "indiceRiscoBase": 45
+    },
+    {
+      "nome": "Campo Grande",
+      "zona": "Zona Oeste",
+      "lat": -22.903,
+      "lng": -43.561,
+      "indiceRiscoBase": 69
+    },
+    {
+      "nome": "Bangu",
+      "zona": "Zona Oeste",
+      "lat": -22.876,
+      "lng": -43.466,
+      "indiceRiscoBase": 71
+    },
+    {
+      "nome": "Jacarepaguá",
+      "zona": "Zona Oeste",
+      "lat": -22.966,
+      "lng": -43.36,
+      "indiceRiscoBase": 57
+    },
+    {
+      "nome": "Realengo",
+      "zona": "Zona Oeste",
+      "lat": -22.879,
+      "lng": -43.431,
+      "indiceRiscoBase": 63
+    },
+    {
+      "nome": "Santa Cruz",
+      "zona": "Zona Oeste",
+      "lat": -22.917,
+      "lng": -43.685,
+      "indiceRiscoBase": 67
+    }
+  ],
+  "pontos": [
+    {
+      "id": "PC-01",
+      "bairro": "Madureira",
+      "zona": "Zona Norte",
+      "referencia": "Entorno da estação de trem (lado do comércio popular)",
+      "lat": -22.8723,
+      "lng": -43.3403,
+      "tipo": "Passarela escura",
+      "diasEmAberto": 74,
+      "indiceRiscoRegiao": 82,
+      "proximidades": [
+        "Estação SuperVia",
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 5,
+      "faixaHorariaCritica": "18h–23h",
+      "status": "Aguardando manutenção",
+      "simulado": false
+    },
+    {
+      "id": "PC-02",
+      "bairro": "Madureira",
+      "zona": "Zona Norte",
+      "referencia": "Trecho de ligação entre a estação e o parque local",
+      "lat": -22.8756,
+      "lng": -43.3361,
+      "tipo": "Poste apagado",
+      "diasEmAberto": 38,
+      "indiceRiscoRegiao": 72,
+      "proximidades": [
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 3,
+      "faixaHorariaCritica": "19h–00h",
+      "status": "Em análise",
+      "simulado": false
+    },
+    {
+      "id": "PC-03",
+      "bairro": "Oswaldo Cruz",
+      "zona": "Zona Norte",
+      "referencia": "Saída da estação em direção à área residencial",
+      "lat": -22.8701,
+      "lng": -43.355,
+      "tipo": "Poste apagado",
+      "diasEmAberto": 56,
+      "indiceRiscoRegiao": 70,
+      "proximidades": [
+        "Estação SuperVia",
+        "Escola noturna"
+      ],
+      "reincidencia": 4,
+      "faixaHorariaCritica": "18h–22h",
+      "status": "Aguardando manutenção",
+      "simulado": false
+    },
+    {
+      "id": "PC-04",
+      "bairro": "Oswaldo Cruz",
+      "zona": "Zona Norte",
+      "referencia": "Rua de acesso ao ponto final de ônibus",
+      "lat": -22.8726,
+      "lng": -43.3585,
+      "tipo": "Ponto de ônibus isolado",
+      "diasEmAberto": 21,
+      "indiceRiscoRegiao": 61,
+      "proximidades": [
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 1,
+      "faixaHorariaCritica": "20h–01h",
+      "status": "Programado",
+      "simulado": false
+    },
+    {
+      "id": "PC-05",
+      "bairro": "Cascadura",
+      "zona": "Zona Norte",
+      "referencia": "Passarela de pedestres sobre a linha férrea",
+      "lat": -22.8777,
+      "lng": -43.3252,
+      "tipo": "Passarela escura",
+      "diasEmAberto": 91,
+      "indiceRiscoRegiao": 76,
+      "proximidades": [
+        "Estação SuperVia"
+      ],
+      "reincidencia": 6,
+      "faixaHorariaCritica": "18h–23h",
+      "status": "Aguardando manutenção",
+      "simulado": false
+    },
+    {
+      "id": "PC-06",
+      "bairro": "Méier",
+      "zona": "Zona Norte",
+      "referencia": "Entorno da estação, saída para a via secundária",
+      "lat": -22.9029,
+      "lng": -43.2786,
+      "tipo": "Poste apagado",
+      "diasEmAberto": 27,
+      "indiceRiscoRegiao": 58,
+      "proximidades": [
+        "Estação SuperVia",
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 2,
+      "faixaHorariaCritica": "18h–22h",
+      "status": "Em análise",
+      "simulado": false
+    },
+    {
+      "id": "PC-07",
+      "bairro": "Méier",
+      "zona": "Zona Norte",
+      "referencia": "Trecho próximo a escola com aulas noturnas",
+      "lat": -22.8993,
+      "lng": -43.2817,
+      "tipo": "Terreno sem visibilidade",
+      "diasEmAberto": 45,
+      "indiceRiscoRegiao": 63,
+      "proximidades": [
+        "Escola noturna"
+      ],
+      "reincidencia": 3,
+      "faixaHorariaCritica": "19h–23h",
+      "status": "Aguardando manutenção",
+      "simulado": false
+    },
+    {
+      "id": "PC-08",
+      "bairro": "Tijuca",
+      "zona": "Zona Norte",
+      "referencia": "Saída da estação de metrô em rua residencial",
+      "lat": -22.9264,
+      "lng": -43.2347,
+      "tipo": "Poste apagado",
+      "diasEmAberto": 12,
+      "indiceRiscoRegiao": 47,
+      "proximidades": [
+        "Estação Metrô"
+      ],
+      "reincidencia": 1,
+      "faixaHorariaCritica": "21h–02h",
+      "status": "Programado",
+      "simulado": false
+    },
+    {
+      "id": "PC-09",
+      "bairro": "Maracanã",
+      "zona": "Zona Norte",
+      "referencia": "Entorno da estação ferroviária, lado oposto ao estádio",
+      "lat": -22.9106,
+      "lng": -43.228,
+      "tipo": "Ponto de ônibus isolado",
+      "diasEmAberto": 33,
+      "indiceRiscoRegiao": 60,
+      "proximidades": [
+        "Estação SuperVia",
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 2,
+      "faixaHorariaCritica": "18h–23h",
+      "status": "Em análise",
+      "simulado": false
+    },
+    {
+      "id": "PC-10",
+      "bairro": "Penha",
+      "zona": "Zona Norte",
+      "referencia": "Acesso à estação pelo lado do morro",
+      "lat": -22.8444,
+      "lng": -43.2779,
+      "tipo": "Passarela escura",
+      "diasEmAberto": 63,
+      "indiceRiscoRegiao": 79,
+      "proximidades": [
+        "Estação SuperVia",
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 4,
+      "faixaHorariaCritica": "18h–23h",
+      "status": "Aguardando manutenção",
+      "simulado": false
+    },
+    {
+      "id": "PC-11",
+      "bairro": "Pavuna",
+      "zona": "Zona Norte",
+      "referencia": "Terminal de integração, área de embarque afastada",
+      "lat": -22.8048,
+      "lng": -43.3664,
+      "tipo": "Ponto de ônibus isolado",
+      "diasEmAberto": 48,
+      "indiceRiscoRegiao": 80,
+      "proximidades": [
+        "Estação Metrô",
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 5,
+      "faixaHorariaCritica": "17h–21h",
+      "status": "Aguardando manutenção",
+      "simulado": false
+    },
+    {
+      "id": "PC-12",
+      "bairro": "Irajá",
+      "zona": "Zona Norte",
+      "referencia": "Trecho entre a estação e a escola noturna",
+      "lat": -22.8328,
+      "lng": -43.3244,
+      "tipo": "Poste apagado",
+      "diasEmAberto": 35,
+      "indiceRiscoRegiao": 66,
+      "proximidades": [
+        "Estação SuperVia",
+        "Escola noturna"
+      ],
+      "reincidencia": 3,
+      "faixaHorariaCritica": "19h–23h",
+      "status": "Em análise",
+      "simulado": false
+    },
+    {
+      "id": "PC-13",
+      "bairro": "Centro",
+      "zona": "Centro",
+      "referencia": "Entorno da estação de metrô, rua de escritórios (vazia à noite)",
+      "lat": -22.9025,
+      "lng": -43.1762,
+      "tipo": "Poste apagado",
+      "diasEmAberto": 42,
+      "indiceRiscoRegiao": 74,
+      "proximidades": [
+        "Estação Metrô"
+      ],
+      "reincidencia": 3,
+      "faixaHorariaCritica": "19h–23h",
+      "status": "Aguardando manutenção",
+      "simulado": false
+    },
+    {
+      "id": "PC-14",
+      "bairro": "Centro",
+      "zona": "Centro",
+      "referencia": "Passagem sob viaduto próxima à estação ferroviária",
+      "lat": -22.9058,
+      "lng": -43.1784,
+      "tipo": "Passarela escura",
+      "diasEmAberto": 88,
+      "indiceRiscoRegiao": 81,
+      "proximidades": [
+        "Estação SuperVia",
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 6,
+      "faixaHorariaCritica": "18h–00h",
+      "status": "Aguardando manutenção",
+      "simulado": false
+    },
+    {
+      "id": "PC-15",
+      "bairro": "Lapa",
+      "zona": "Centro",
+      "referencia": "Arcos e entorno, trecho de ligação com a estação",
+      "lat": -22.9115,
+      "lng": -43.1821,
+      "tipo": "Terreno sem visibilidade",
+      "diasEmAberto": 18,
+      "indiceRiscoRegiao": 62,
+      "proximidades": [
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 2,
+      "faixaHorariaCritica": "22h–03h",
+      "status": "Programado",
+      "simulado": false
+    },
+    {
+      "id": "PC-16",
+      "bairro": "Cidade Nova",
+      "zona": "Centro",
+      "referencia": "Entorno de escola com aulas noturnas",
+      "lat": -22.9117,
+      "lng": -43.1994,
+      "tipo": "Poste apagado",
+      "diasEmAberto": 24,
+      "indiceRiscoRegiao": 52,
+      "proximidades": [
+        "Escola noturna"
+      ],
+      "reincidencia": 1,
+      "faixaHorariaCritica": "19h–22h",
+      "status": "Em análise",
+      "simulado": false
+    },
+    {
+      "id": "PC-17",
+      "bairro": "Santo Cristo",
+      "zona": "Centro",
+      "referencia": "Trecho próximo a unidade de saúde com atendimento noturno",
+      "lat": -22.896,
+      "lng": -43.195,
+      "tipo": "Ponto de ônibus isolado",
+      "diasEmAberto": 52,
+      "indiceRiscoRegiao": 68,
+      "proximidades": [
+        "Hospital / unidade de saúde",
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 3,
+      "faixaHorariaCritica": "20h–00h",
+      "status": "Aguardando manutenção",
+      "simulado": false
+    },
+    {
+      "id": "PC-18",
+      "bairro": "Botafogo",
+      "zona": "Zona Sul",
+      "referencia": "Saída da estação de metrô para rua lateral",
+      "lat": -22.9527,
+      "lng": -43.1853,
+      "tipo": "Poste apagado",
+      "diasEmAberto": 15,
+      "indiceRiscoRegiao": 44,
+      "proximidades": [
+        "Estação Metrô"
+      ],
+      "reincidencia": 1,
+      "faixaHorariaCritica": "21h–01h",
+      "status": "Programado",
+      "simulado": false
+    },
+    {
+      "id": "PC-19",
+      "bairro": "Copacabana",
+      "zona": "Zona Sul",
+      "referencia": "Entorno da estação de metrô, via secundária",
+      "lat": -22.9697,
+      "lng": -43.1842,
+      "tipo": "Poste apagado",
+      "diasEmAberto": 29,
+      "indiceRiscoRegiao": 53,
+      "proximidades": [
+        "Estação Metrô",
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 2,
+      "faixaHorariaCritica": "20h–00h",
+      "status": "Em análise",
+      "simulado": false
+    },
+    {
+      "id": "PC-20",
+      "bairro": "Flamengo",
+      "zona": "Zona Sul",
+      "referencia": "Acesso ao parque pelo lado da estação",
+      "lat": -22.9335,
+      "lng": -43.1746,
+      "tipo": "Terreno sem visibilidade",
+      "diasEmAberto": 9,
+      "indiceRiscoRegiao": 40,
+      "proximidades": [],
+      "reincidencia": 0,
+      "faixaHorariaCritica": "21h–02h",
+      "status": "Programado",
+      "simulado": false
+    },
+    {
+      "id": "PC-21",
+      "bairro": "Campo Grande",
+      "zona": "Zona Oeste",
+      "referencia": "Entorno da estação, saída para área de comércio",
+      "lat": -22.9011,
+      "lng": -43.5632,
+      "tipo": "Passarela escura",
+      "diasEmAberto": 67,
+      "indiceRiscoRegiao": 77,
+      "proximidades": [
+        "Estação SuperVia",
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 5,
+      "faixaHorariaCritica": "18h–23h",
+      "status": "Aguardando manutenção",
+      "simulado": false
+    },
+    {
+      "id": "PC-22",
+      "bairro": "Bangu",
+      "zona": "Zona Oeste",
+      "referencia": "Trecho entre a estação e o terminal de ônibus",
+      "lat": -22.878,
+      "lng": -43.4643,
+      "tipo": "Ponto de ônibus isolado",
+      "diasEmAberto": 58,
+      "indiceRiscoRegiao": 75,
+      "proximidades": [
+        "Estação SuperVia",
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 4,
+      "faixaHorariaCritica": "18h–23h",
+      "status": "Aguardando manutenção",
+      "simulado": false
+    },
+    {
+      "id": "PC-23",
+      "bairro": "Jacarepaguá",
+      "zona": "Zona Oeste",
+      "referencia": "Entorno de escola noturna em via de grande circulação",
+      "lat": -22.9649,
+      "lng": -43.3577,
+      "tipo": "Poste apagado",
+      "diasEmAberto": 31,
+      "indiceRiscoRegiao": 55,
+      "proximidades": [
+        "Escola noturna",
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 2,
+      "faixaHorariaCritica": "19h–22h",
+      "status": "Em análise",
+      "simulado": false
+    },
+    {
+      "id": "PC-24",
+      "bairro": "Realengo",
+      "zona": "Zona Oeste",
+      "referencia": "Saída da estação em direção a conjunto habitacional",
+      "lat": -22.8805,
+      "lng": -43.4329,
+      "tipo": "Poste apagado",
+      "diasEmAberto": 44,
+      "indiceRiscoRegiao": 68,
+      "proximidades": [
+        "Estação SuperVia"
+      ],
+      "reincidencia": 3,
+      "faixaHorariaCritica": "18h–23h",
+      "status": "Aguardando manutenção",
+      "simulado": false
+    }
+  ]
+}
