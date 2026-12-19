@@ -4,11 +4,9 @@
 
 ## 1. O que motivou você a fazer esse projeto?
 
-**Resposta:**
-
 Escolhi um problema de Segurança Pública que passa por algo aparentemente simples: **a manutenção da cidade**. Poste apagado, passarela escura, ponto de ônibus isolado ou terreno sem visibilidade mudam a experiência de quem caminha à noite, principalmente no trecho entre a estação de trem, metrô ou ponto de ônibus e casa.
 
-A motivação vem da observação do dia a dia de quem depende do transporte público no Rio de Janeiro, como eu, que uso o trem da SuperVia no trajeto diário. Em horários de saída do trabalho ou de cursos noturnos, um trecho mal iluminado pesa na sensação de segurança, mesmo quando o problema poderia ser resolvido com manutenção.
+A motivação vem da observação do dia a dia de quem depende do transporte público no Rio de Janeiro, como eu, que uso o trem da TrensRJ (antiga Supervia) no trajeto diário. Em horários de saída do trabalho ou de cursos noturnos, um trecho mal iluminado pesa na sensação de segurança, mesmo quando o problema poderia ser resolvido com manutenção.
 
 No Rio de Janeiro, as solicitações de manutenção da iluminação pública são feitas por meio da Central de Atendimento 1746, e entre os serviços estão o reparo de luminária e o reparo de poste alto apagado, conforme a referência B4. Os chamados feitos ao 1746 também são publicados como dados abertos no Data.Rio, conforme a referência B3. Isso mostra que existe uma demanda registrada de zeladoria, mas a ordem de atendimento de uma fila não considera, necessariamente, o **contexto de segurança** de cada local.
 
@@ -16,7 +14,7 @@ Por isso, o problema merece atenção: se a manutenção é um recurso limitado,
 
 ## 2. Qual o impacto social do seu projeto?
 
-**Resposta:**
+O impacto social do projeto é transformar a manutenção da iluminação e da zeladoria urbana em uma ferramenta prática e transparente de prevenção, priorizando os pontos onde o abandono mais expõe quem circula à noite.
 
 **Quem é afetado:** pessoas que circulam a pé à noite, como trabalhadores, estudantes de cursos noturnos e usuários de transporte público, especialmente no caminho entre estações, pontos de ônibus e casa.
 
@@ -45,9 +43,9 @@ Por isso, o problema merece atenção: se a manutenção é um recurso limitado,
 
 Esses caminhos de crescimento são propostas; a entrega atual demonstra o fluxo com dados fictícios em bairros do Rio de Janeiro.
 
-## 3. Como o seu projeto funciona?
+## 3. Como o projeto funciona?
 
-**Resposta:**
+O sistema é uma aplicação web estática que cruza quatro fatores de zeladoria e contexto urbano para gerar um Score de Risco (0 a 100), exibindo os pontos em um mapa interativo e em um ranking exportável em CSV.
 
 **Percurso principal:**
 
@@ -84,24 +82,6 @@ Níveis: **Crítico** ≥ 75, **Alto** de 50 a 74, **Moderado** abaixo de 50. No
 - O índice de risco da região é sintético.
 - O ranking é uma sugestão de apoio à triagem e não substitui vistoria técnica nem critérios oficiais.
 - O mapa depende de recursos carregados pela internet (Leaflet, mapa base e fonte).
-
-## 4. Faça o pitch do seu projeto
-
-**Resposta:**
-
-Descritivo do pitch (também pode ser usado como roteiro para um vídeo de até 1 minuto e meio):
-
-> Quem volta para casa à noite no Rio de Janeiro conhece a cena: a estação fica para trás, e o caminho até em casa passa por um poste apagado, uma passarela escura ou um ponto de ônibus isolado. Pedidos de manutenção de iluminação existem, mas a fila não diz quais pontos deixam mais pessoas expostas.
->
-> O **Mapa de Pontos Cegos RJ** olha para a zeladoria como prevenção. Ele calcula um **Score de Risco de 0 a 100** para cada ponto, combinando quatro fatores: tempo sem manutenção, contexto de risco da região, fluxo noturno perto de estações, pontos de ônibus e escolas noturnas, e reincidência de chamados. O resultado aparece em um mapa por nível de urgência e em um ranking de prioridades para manutenção, que pode ser exportado em CSV para a equipe de zeladoria.
->
-> O diferencial é a transparência: qualquer pessoa pode abrir um ponto e ver exatamente como o score foi calculado, e o avaliador pode ajustar os pesos e ver o ranking mudar na hora. Assim, a prioridade deixa de ser uma caixa-preta e vira uma conversa pública.
->
-> A solução é para equipes de zeladoria e iluminação, gestores municipais e moradores que acompanham o bairro. Ela é um site estático, leve e fácil de replicar para outros bairros e cidades, bastando trocar a base de pontos. E respeita a privacidade: nesta demonstração todos os dados são fictícios, não há cadastro e nenhuma denúncia ou dado pessoal é coletado.
->
-> Para medir o impacto, a proposta é acompanhar o tempo de atendimento dos 10 pontos mais críticos e os indicadores agregados da região antes e depois da priorização. Consertar primeiro onde mais gente passa no escuro é uma forma simples e concreta de cuidar da segurança pública.
-
-Para a versão com prints, as capturas de tela podem ser salvas em `docs/imagens/` e inseridas aqui, por exemplo: visão geral com indicadores e mapa, detalhamento do score, simulador de pesos, ranking exportado e simulação local.
 
 ## Bibliografia
 
