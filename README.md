@@ -47,10 +47,6 @@ Depois, abra `http://localhost:8000` no navegador.
 
 *(Use um servidor HTTP local em vez de abrir `index.html` por `file://`, para o navegador permitir a leitura do arquivo `data/pontos-cegos.json`.)*
 
-### Publicação na HostGator
-
-Basta enviar `index.html`, `styles.css`, `app.js` e a pasta `data/` para `public_html/` (ou para a subpasta desejada), mantendo a estrutura de pastas.
-
 ---
 
 ## Estrutura do repositório
@@ -88,7 +84,7 @@ Basta enviar `index.html`, `styles.css`, `app.js` e a pasta `data/` para `public
 - Os pesos padrão e limites de saturação (90 dias e 5 reincidências) são parâmetros iniciais de demonstração.
 - O ranking serve como apoio à priorização e não substitui vistoria técnica em campo.
 
-**Próximos passos:**
+**Próximos passos/Melhorias futuras:**
 - Integrar dados públicos agregados de chamados do 1746 via Data.Rio (referência B3) e estatísticas agregadas do ISP por CISP/AISP (referências B1 e B2), sem qualquer dado pessoal.
 - Calibrar os pesos da fórmula em conjunto com equipes de zeladoria.
 - Adicionar recortes por faixa horária e exportação de relatórios por região.
