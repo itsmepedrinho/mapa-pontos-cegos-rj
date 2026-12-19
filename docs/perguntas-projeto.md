@@ -12,7 +12,7 @@ No Rio de Janeiro, as solicitações de manutenção da iluminação pública s�
 
 Por isso, o problema merece atenção: se a manutenção é um recurso limitado, **escolher onde consertar primeiro** pode ser uma forma de prevenção. A proposta é aproximar zeladoria urbana e segurança pública com uma priorização transparente, sem expor pessoas e sem transformar o mapa em um "mapa do medo".
 
-## 2. Qual o impacto social do seu projeto?
+## 2. Qual o impacto social desse projeto?
 
 O impacto social do projeto é transformar a manutenção da iluminação e da zeladoria urbana em uma ferramenta prática e transparente de prevenção, priorizando os pontos onde o abandono mais expõe quem circula à noite.
 
