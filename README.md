@@ -8,7 +8,7 @@
 ![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=flat-square&logo=leaflet&logoColor=white)
 ![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue?style=flat-square)
 
-**Demo online (HostGator):** `[INSERIR LINK NA HOSTGATOR]` · **Documentação e pitch:** [docs/perguntas-projeto.md](docs/perguntas-projeto.md)
+**Demo online (HostGator):** [Acessar a demonstração](https://pedrohenriquelemosfe1796844861937.1330400.meusitehostgator.com.br/) · **Documentação e pitch:** [docs/perguntas-projeto.md](docs/perguntas-projeto.md)
 
 ![Mapa do Rio de Janeiro e detalhamento do score no desktop](docs/imagens/desktop.png)
 
@@ -138,7 +138,7 @@ Envie apenas `index.html`, `styles.css`, os módulos JavaScript da aplicação (
 | --- | --- |
 | **Participante** | Pedro Henrique Lemos Ferreira — Analista de Sistemas Júnior (.NET / Web) |
 | **Tema / Formato** | Segurança Pública · Aplicação web estática publicada na HostGator |
-| **Aplicação online** | `[INSERIR LINK NA HOSTGATOR]` |
+| **Aplicação online** | [Acessar na HostGator](https://pedrohenriquelemosfe1796844861937.1330400.meusitehostgator.com.br/) |
 | **Versão no repositório** | [Branch main](https://github.com/itsmepedrinho/mapa-pontos-cegos-rj/tree/main) *(registre o commit exato no e-mail de submissão)* |
 | **Pitch** | Descritivo em [docs/perguntas-projeto.md](docs/perguntas-projeto.md) |
 | **Perfil para divulgação** | `[INSERIR LINK DO PERFIL]` |
