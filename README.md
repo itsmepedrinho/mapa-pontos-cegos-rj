@@ -20,13 +20,13 @@ Postes apagados, passarelas sem iluminação e pontos de ônibus isolados aument
 
 O **Mapa de Pontos Cegos RJ** propõe priorizar a zeladoria pelo **Score de Risco (0 a 100)** em vez de apenas pela ordem de chegada — ajudando equipes de manutenção, gestores municipais e moradores a enxergar onde agir primeiro.
 
-> **Aviso de dados:** todos os 24 pontos, valores e status exibidos na aplicação são **fictícios**, criados para demonstração. Nenhum dado pessoal ou denúncia real é coletado.
+> **Aviso de dados:** todos os 34 pontos, valores e status exibidos na aplicação são **fictícios**, criados para demonstração. Nenhum dado pessoal ou denúncia real é coletado.
 
 ---
 
 ## Funcionalidades
 
-- **Mapa interativo do Rio de Janeiro (`Leaflet`):** 24 pontos fictícios em 20 bairros reais, com marcadores coloridos pela urgência do score exibido (**Crítico** ≥ 75, **Alto** de 50 a menos de 75 e **Moderado** < 50).
+- **Mapa interativo do Rio de Janeiro (`Leaflet`):** 34 pontos fictícios em 30 bairros reais, com marcadores coloridos pela urgência do score exibido (**Crítico** ≥ 75, **Alto** de 50 a menos de 75 e **Moderado** < 50).
 - **Score de Risco transparente:** ao clicar em qualquer ponto no mapa ou no ranking, um painel detalha exatamente quanto cada fator pesou na nota final.
 - **Simulador de pesos em tempo real:** 4 controles deslizantes (*tempo sem manutenção*, *risco contextual da região*, *exposição/fluxo noturno* e *reincidência*), normalizados automaticamente para 100%, que recalculam mapa, KPIs e ranking instantaneamente.
 - **Ranking priorizado e exportação CSV:** filtros por zona, bairro, nível de urgência e busca por texto, além de download em **CSV UTF-8 com BOM** (`;`) pronto para abrir no Excel. Jacarepaguá aparece na **Zona Sudoeste**, conforme a divisão municipal ([referência B8](docs/perguntas-projeto.md#bibliografia)).
@@ -90,9 +90,9 @@ Envie apenas `index.html`, `styles.css`, os módulos JavaScript da aplicação (
 ├── simulacao.js                    # Modal e formulário de simulação
 ├── ui.js                           # Utilitários de interface
 ├── data/
-│   └── pontos-cegos.json           # Base fictícia (24 pontos e parâmetros padrão)
+│   └── pontos-cegos.json           # Base fictícia (34 pontos e parâmetros padrão)
 ├── docs/
-│   ├── perguntas-projeto.md        # 4 perguntas obrigatórias, pitch e bibliografia (B1–B7)
+│   ├── perguntas-projeto.md        # 4 perguntas obrigatórias, pitch e bibliografia (B1–B9)
 │   └── imagens/                    # Capturas desktop e mobile
 ├── test/                           # Testes Node.js e Playwright
 ├── .github/workflows/testes.yml
@@ -150,7 +150,7 @@ O projeto contou com assistência do Devin (agente de IA da Cognition AI) na rev
 3. Ajuste os controles do **Simulador de pesos** (e depois clique em **Restaurar pesos padrão**).
 4. Teste os filtros por zona/bairro e clique em **Exportar ranking (CSV)**.
 5. Adicione um ponto em **Simular ponto cego (demo local)** e clique em **Limpar simulação**.
-6. Consulte as respostas completas e a bibliografia (`B1–B8`) em [docs/perguntas-projeto.md](docs/perguntas-projeto.md).
+6. Consulte as respostas completas e a bibliografia (`B1–B9`) em [docs/perguntas-projeto.md](docs/perguntas-projeto.md).
 
 ## Licença
 

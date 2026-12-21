@@ -10,6 +10,14 @@ test("o JSON do repositório contém um catálogo e pontos válidos", () => {
   assert.equal(validarBase(base), true);
 });
 
+test("a base tem 34 pontos em 30 bairros e mantém Santa Cruz apenas no catálogo", () => {
+  assert.equal(base.pontos.length, 34);
+  assert.equal(base.bairros.length, 31);
+  const atendidos = new Set(base.pontos.map((p) => p.bairro));
+  assert.equal(atendidos.size, 30);
+  assert.deepEqual(base.bairros.filter((b) => !atendidos.has(b.nome)).map((b) => b.nome), ["Santa Cruz"]);
+});
+
 test("rejeita base vazia, IDs duplicados, campos ausentes e coordenadas fora do Rio", () => {
   assert.equal(validarBase(null), false);
   assert.equal(validarBase({ ...base, pontos: [], meta: { ...base.meta, totalPontos: 0 } }), false);

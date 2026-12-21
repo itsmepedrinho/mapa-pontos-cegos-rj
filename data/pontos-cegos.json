@@ -2,7 +2,7 @@
   "meta": {
     "titulo": "Mapa de Pontos Cegos RJ — base fictícia de demonstração",
     "aviso": "Todos os pontos, valores e status deste arquivo são FICTÍCIOS, criados manualmente para demonstração no Hackathon de Natal — Papo de Dev RJ · 2026. Não representam chamados, ocorrências ou estatísticas reais. As coordenadas são aproximadas de região/corredor (entorno de estações e vias), nunca endereços residenciais.",
-    "totalPontos": 24
+    "totalPontos": 34
   },
   "pesosPadrao": {
     "tempo": 30,
@@ -170,6 +170,76 @@
       "lat": -22.917,
       "lng": -43.685,
       "indiceRiscoBase": 67
+    },
+    {
+      "nome": "Barra da Tijuca",
+      "zona": "Zona Sudoeste",
+      "lat": -23.0067,
+      "lng": -43.3178,
+      "indiceRiscoBase": 62
+    },
+    {
+      "nome": "Recreio dos Bandeirantes",
+      "zona": "Zona Sudoeste",
+      "lat": -23.0179,
+      "lng": -43.4704,
+      "indiceRiscoBase": 52
+    },
+    {
+      "nome": "Taquara",
+      "zona": "Zona Sudoeste",
+      "lat": -22.9242,
+      "lng": -43.3725,
+      "indiceRiscoBase": 78
+    },
+    {
+      "nome": "Vargem Grande",
+      "zona": "Zona Sudoeste",
+      "lat": -22.9789,
+      "lng": -43.518,
+      "indiceRiscoBase": 48
+    },
+    {
+      "nome": "Guaratiba",
+      "zona": "Zona Oeste",
+      "lat": -22.9957,
+      "lng": -43.6037,
+      "indiceRiscoBase": 67
+    },
+    {
+      "nome": "Catete",
+      "zona": "Zona Sul",
+      "lat": -22.9258,
+      "lng": -43.1768,
+      "indiceRiscoBase": 52
+    },
+    {
+      "nome": "Gamboa",
+      "zona": "Centro",
+      "lat": -22.8961,
+      "lng": -43.1895,
+      "indiceRiscoBase": 73
+    },
+    {
+      "nome": "Imperial de São Cristóvão",
+      "zona": "Centro",
+      "lat": -22.9008,
+      "lng": -43.2235,
+      "indiceRiscoBase": 76
+    },
+    {
+      "nome": "Jardim Guanabara",
+      "zona": "Zona Norte",
+      "lat": -22.8132,
+      "lng": -43.1928,
+      "indiceRiscoBase": 58
+    },
+    {
+      "nome": "Anchieta",
+      "zona": "Zona Norte",
+      "lat": -22.8226,
+      "lng": -43.4011,
+      "indiceRiscoBase": 71
     }
   ],
   "pontos": [
@@ -612,6 +682,191 @@
         "Estação TrensRJ"
       ],
       "reincidencia": 3,
+      "faixaHorariaCritica": "18h–23h",
+      "status": "Aguardando manutenção",
+      "simulado": false
+    },
+    {
+      "id": "PC-25",
+      "bairro": "Barra da Tijuca",
+      "zona": "Zona Sudoeste",
+      "referencia": "Travessia próxima ao terminal Jardim Oceânico",
+      "lat": -23.0067,
+      "lng": -43.3178,
+      "tipo": "Passarela escura",
+      "diasEmAberto": 58,
+      "indiceRiscoRegiao": 62,
+      "proximidades": [
+        "Estação Metrô",
+        "Terminal BRT"
+      ],
+      "reincidencia": 3,
+      "faixaHorariaCritica": "18h–23h",
+      "status": "Aguardando manutenção",
+      "simulado": false
+    },
+    {
+      "id": "PC-26",
+      "bairro": "Recreio dos Bandeirantes",
+      "zona": "Zona Sudoeste",
+      "referencia": "Calçada de ligação entre uma praça e o corredor de ônibus",
+      "lat": -23.0179,
+      "lng": -43.4704,
+      "tipo": "Poste apagado",
+      "diasEmAberto": 27,
+      "indiceRiscoRegiao": 52,
+      "proximidades": [
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 2,
+      "faixaHorariaCritica": "19h–22h",
+      "status": "Em análise",
+      "simulado": false
+    },
+    {
+      "id": "PC-27",
+      "bairro": "Taquara",
+      "zona": "Zona Sudoeste",
+      "referencia": "Percurso de pedestres no entorno do terminal da Taquara",
+      "lat": -22.9242,
+      "lng": -43.3725,
+      "tipo": "Ponto de ônibus isolado",
+      "diasEmAberto": 82,
+      "indiceRiscoRegiao": 78,
+      "proximidades": [
+        "Terminal BRT",
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 5,
+      "faixaHorariaCritica": "18h–00h",
+      "status": "Aguardando manutenção",
+      "simulado": false
+    },
+    {
+      "id": "PC-28",
+      "bairro": "Vargem Grande",
+      "zona": "Zona Sudoeste",
+      "referencia": "Entorno de ponto de ônibus em via de acesso ao bairro",
+      "lat": -22.9789,
+      "lng": -43.518,
+      "tipo": "Terreno sem visibilidade",
+      "diasEmAberto": 19,
+      "indiceRiscoRegiao": 48,
+      "proximidades": [
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 1,
+      "faixaHorariaCritica": "19h–22h",
+      "status": "Programado",
+      "simulado": false
+    },
+    {
+      "id": "PC-29",
+      "bairro": "Guaratiba",
+      "zona": "Zona Oeste",
+      "referencia": "Travessia de pedestres no corredor viário do bairro",
+      "lat": -22.9957,
+      "lng": -43.6037,
+      "tipo": "Ponto de ônibus isolado",
+      "diasEmAberto": 74,
+      "indiceRiscoRegiao": 67,
+      "proximidades": [
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 4,
+      "faixaHorariaCritica": "18h–23h",
+      "status": "Aguardando manutenção",
+      "simulado": false
+    },
+    {
+      "id": "PC-30",
+      "bairro": "Catete",
+      "zona": "Zona Sul",
+      "referencia": "Percurso entre a estação Catete e uma via de comércio",
+      "lat": -22.9258,
+      "lng": -43.1768,
+      "tipo": "Poste apagado",
+      "diasEmAberto": 21,
+      "indiceRiscoRegiao": 52,
+      "proximidades": [
+        "Estação Metrô",
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 1,
+      "faixaHorariaCritica": "18h–21h",
+      "status": "Programado",
+      "simulado": false
+    },
+    {
+      "id": "PC-31",
+      "bairro": "Gamboa",
+      "zona": "Centro",
+      "referencia": "Travessia na área da Praça da Harmonia",
+      "lat": -22.8961,
+      "lng": -43.1895,
+      "tipo": "Poste apagado",
+      "diasEmAberto": 49,
+      "indiceRiscoRegiao": 73,
+      "proximidades": [
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 3,
+      "faixaHorariaCritica": "19h–23h",
+      "status": "Em análise",
+      "simulado": false
+    },
+    {
+      "id": "PC-32",
+      "bairro": "Imperial de São Cristóvão",
+      "zona": "Centro",
+      "referencia": "Percurso entre a estação São Cristóvão e a Quinta da Boa Vista",
+      "lat": -22.9008,
+      "lng": -43.2235,
+      "tipo": "Passarela escura",
+      "diasEmAberto": 77,
+      "indiceRiscoRegiao": 76,
+      "proximidades": [
+        "Estação TrensRJ",
+        "Estação Metrô"
+      ],
+      "reincidencia": 4,
+      "faixaHorariaCritica": "18h–23h",
+      "status": "Aguardando manutenção",
+      "simulado": false
+    },
+    {
+      "id": "PC-33",
+      "bairro": "Jardim Guanabara",
+      "zona": "Zona Norte",
+      "referencia": "Trecho de acesso a um ponto de ônibus na Ilha do Governador",
+      "lat": -22.8132,
+      "lng": -43.1928,
+      "tipo": "Poste apagado",
+      "diasEmAberto": 42,
+      "indiceRiscoRegiao": 58,
+      "proximidades": [
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 2,
+      "faixaHorariaCritica": "19h–23h",
+      "status": "Em análise",
+      "simulado": false
+    },
+    {
+      "id": "PC-34",
+      "bairro": "Anchieta",
+      "zona": "Zona Norte",
+      "referencia": "Travessia próxima à estação de Anchieta",
+      "lat": -22.8226,
+      "lng": -43.4011,
+      "tipo": "Passarela escura",
+      "diasEmAberto": 66,
+      "indiceRiscoRegiao": 71,
+      "proximidades": [
+        "Estação TrensRJ",
+        "Ponto de ônibus"
+      ],
+      "reincidencia": 4,
       "faixaHorariaCritica": "18h–23h",
       "status": "Aguardando manutenção",
       "simulado": false

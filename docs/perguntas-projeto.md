@@ -58,9 +58,9 @@ O sistema é uma aplicação web estática que cruza quatro fatores de zeladoria
 
 **Tecnologias e métodos:** usei HTML, CSS e JavaScript puros porque o site precisa ser publicado na HostGator como arquivos estáticos, sem backend nem etapa de build. O mapa usa a biblioteca Leaflet, uma biblioteca JavaScript de código aberto para mapas interativos (conforme a referência B7), com mapa base do OpenStreetMap. A escolha também facilita a avaliação: basta abrir o link publicado.
 
-Os 24 pontos iniciais aparecem em 20 bairros; o catálogo tem 21 bairros porque inclui Santa Cruz como opção adicional no simulador.
+Os 34 pontos iniciais aparecem em 30 bairros; o catálogo tem 31 bairros porque inclui Santa Cruz como opção adicional no simulador.
 
-Jacarepaguá é classificado como **Zona Sudoeste** no catálogo de bairros, no filtro, no ranking e no CSV, conforme a Lei Complementar municipal nº 286/2025 (referência B8).
+Jacarepaguá, Barra da Tijuca, Recreio dos Bandeirantes, Taquara e Vargem Grande aparecem como **Zona Sudoeste** no catálogo, no filtro, no ranking e no CSV, conforme a Lei Complementar municipal nº 286/2025 (referência B8). O agrupamento **Centro** no filtro inclui Gamboa e Imperial de São Cristóvão, ambos na Área de Planejamento 1. Na Ilha do Governador, o bairro representado é Jardim Guanabara (**Zona Norte**, AP3), conforme a divisão municipal (referência B9).
 
 **Score de Risco (0 a 100):** média ponderada de quatro fatores, cada um convertido para a escala de 0 a 100:
 
@@ -73,7 +73,7 @@ Jacarepaguá é classificado como **Zona Sudoeste** no catálogo de bairros, no 
 
 Níveis pelo score exibido (uma casa decimal): **Crítico** ≥ 75, **Alto** de 50 a menos de 75, **Moderado** abaixo de 50. No simulador, os valores dos controles são normalizados para somar 100%, então o avaliador pode testar cenários como "priorizar apenas o tempo em aberto" e comparar o resultado.
 
-**De onde vêm os dados e como foram criados:** todos os dados da aplicação são **fictícios**. Criei manualmente 24 pontos distribuídos em bairros reais do Rio de Janeiro (como Madureira, Oswaldo Cruz, Cascadura, Méier, Tijuca, Maracanã, Penha, Pavuna, Irajá, Centro, Lapa, Cidade Nova, Santo Cristo, Botafogo, Copacabana, Flamengo, Campo Grande, Bangu, Jacarepaguá e Realengo). Para cada ponto, defini um tipo de problema de zeladoria, dias em aberto, um índice sintético de risco da região, proximidades, reincidência, faixa horária crítica e um status fictício. As coordenadas são aproximadas, deslocadas a partir do centro da região ou de corredores próximos a estações, e as referências descrevem apenas o entorno ("saída da estação", "passarela de pedestres"), nunca endereços residenciais ou nomes de pessoas. Usei dados fictícios para respeitar as regras do evento, evitar qualquer dado pessoal e porque o objetivo da entrega é demonstrar o método de priorização, não medir a situação real de um local. Os dados fictícios não representam chamados, ocorrências ou estatísticas reais.
+**De onde vêm os dados e como foram criados:** todos os dados da aplicação são **fictícios**. Criei manualmente 34 pontos distribuídos em bairros reais do Rio de Janeiro, como Madureira, Jardim Guanabara, Catete, Gamboa, Guaratiba e Vargem Grande. Para cada ponto, defini um tipo de problema de zeladoria, dias em aberto, um índice sintético de risco da região, proximidades, reincidência, faixa horária crítica e um status fictício. As coordenadas são aproximadas, deslocadas a partir do centro da região ou de corredores próximos a estações, e as referências descrevem apenas o entorno ("saída da estação", "passarela de pedestres"), nunca endereços residenciais ou nomes de pessoas. Usei dados fictícios para respeitar as regras do evento, evitar qualquer dado pessoal e porque o objetivo da entrega é demonstrar o método de priorização, não medir a situação real de um local. Os dados fictícios não representam chamados, ocorrências ou estatísticas reais.
 
 **Privacidade by design:** a aplicação não tem cadastro, não recebe denúncias e não envia dados a nenhum servidor. A simulação de novo ponto é identificada como fictícia e fica salva apenas no `localStorage` do navegador. A LGPD define dado pessoal como informação relacionada a pessoa natural identificada ou identificável e estabelece o princípio da necessidade, que limita o tratamento ao mínimo necessário (conforme a referência B6). Por isso, o projeto trabalha só com locais e atributos de zeladoria, e a proposta para dados reais é usar apenas dados agregados e localização aproximada por raio ou geohash.
 
@@ -186,3 +186,12 @@ Níveis pelo score exibido (uma casa decimal): **Crítico** ≥ 75, **Alto** de 
 - **Data de acesso:** 20/12/2026
 - **Informação utilizada:** o art. 1º inclui Jacarepaguá na Zona Sudoeste, que abrange bairros das Regiões Administrativas XVI, XXXIV e XXIV na Área de Planejamento 4.
 - **Onde foi utilizada:** Pergunta 3 (classificação territorial) e README.
+
+### B9 — Áreas de Planejamento, Regiões Administrativas e Bairros do Rio de Janeiro
+
+- **Autor ou instituição:** Prefeitura da Cidade do Rio de Janeiro
+- **Publicação:** não informada
+- **Link ou identificação da fonte:** https://www.rio.rj.gov.br/documents/91362/4760583/ANEXO+I+-+%C3%81reas+de+Planejamento.pdf
+- **Data de acesso:** 20/12/2026
+- **Informação utilizada:** Gamboa e Imperial de São Cristóvão pertencem à AP1; Jardim Guanabara é um bairro da Região Administrativa da Ilha do Governador, na AP3.
+- **Onde foi utilizada:** Pergunta 3 (classificação territorial).
