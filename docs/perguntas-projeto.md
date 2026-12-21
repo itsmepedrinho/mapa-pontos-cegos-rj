@@ -107,6 +107,10 @@ Níveis pelo score exibido (uma casa decimal): **Crítico** ≥ 75, **Alto** de 
 
 *A tabela **Top prioridades para manutenção** está em modo paisagem para exibir todas as colunas. No modo retrato, role a tabela para os lados dentro do cartão para ver as demais colunas.*
 
+![Arquivo CSV exportado pelo ranking de prioridades aberto no LibreOffice Calc, com os dados fictícios distribuídos em colunas](imagens/exportacao-csv.png)
+
+*CSV de prioridades exportado pela aplicação e aberto no LibreOffice Calc. A captura mostra as principais colunas da planilha, com um ponto fictício por linha.*
+
 ## Bibliografia
 
 ### B1 — Portal de Dados Abertos do Estado do Rio de Janeiro — conjuntos de dados da organização ISP

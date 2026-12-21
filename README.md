@@ -8,15 +8,9 @@
 ![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=flat-square&logo=leaflet&logoColor=white)
 ![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue?style=flat-square)
 
-**Demo online (HostGator):** [Acessar a demonstração](https://pedrohenriquelemosfe1796844861937.1330400.meusitehostgator.com.br/) · **Documentação e pitch:** [docs/perguntas-projeto.md](docs/perguntas-projeto.md)
+**Demo online (HostGator):** [Acessar a demonstração](https://pedrohenriquelemosfe1796844861937.1330400.meusitehostgator.com.br/) · **Documentação:** [docs/perguntas-projeto.md](docs/perguntas-projeto.md)
 
-![Mapa do Rio de Janeiro e detalhamento do score no desktop](docs/imagens/desktop.png)
-
-![Ruas e marcadores do mapa do Rio no celular em modo retrato](docs/imagens/mobile-mapa.png)
-
-![Tabela Top prioridades para manutenção com as sete colunas visíveis no celular em modo paisagem](docs/imagens/mobile-ranking.png)
-
-*A tabela **Top prioridades para manutenção** está em modo paisagem para exibir todas as colunas. No modo retrato, role a tabela para os lados dentro do cartão para ver as demais colunas.*
+Veja as [capturas da demonstração no pitch](docs/perguntas-projeto.md#4-faça-o-pitch-do-seu-projeto).
 
 ---
 
