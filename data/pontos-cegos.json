@@ -152,7 +152,7 @@
     },
     {
       "nome": "Jacarepaguá",
-      "zona": "Zona Oeste",
+      "zona": "Zona Sudoeste",
       "lat": -22.966,
       "lng": -43.36,
       "indiceRiscoBase": 57
@@ -582,7 +582,7 @@
     {
       "id": "PC-23",
       "bairro": "Jacarepaguá",
-      "zona": "Zona Oeste",
+      "zona": "Zona Sudoeste",
       "referencia": "Entorno de escola noturna em via de grande circulação",
       "lat": -22.9649,
       "lng": -43.3577,

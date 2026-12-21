@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
@@ -24,6 +25,32 @@ test("390 px: só a tabela rola horizontalmente e o foco do ranking vai para o d
   await page.locator("#filtro-busca").fill("nenhum resultado");
   await expect(page.locator("#ranking-vazio")).toBeVisible();
   await expect(page.locator("#detalhe-conteudo .empty-state")).toBeVisible();
+});
+
+test("classifica Jacarepaguá na Zona Sudoeste nos filtros, ranking, simulador e CSV", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const zona = page.locator("#filtro-zona");
+  const bairros = page.locator("#filtro-bairro option");
+  const ranking = page.locator("#ranking-body");
+  await zona.selectOption("Zona Oeste");
+  await expect(bairros).not.toContainText(["Jacarepaguá"]);
+  await zona.selectOption("Zona Sudoeste");
+  await expect(bairros).toHaveText(["Todos os bairros", "Jacarepaguá"]);
+  await expect(page.locator("#kpi-total")).toHaveText("1");
+  await expect(ranking.locator("tr")).toHaveCount(1);
+  await expect(ranking).toContainText("PC-23");
+  await expect(ranking).toContainText("Zona Sudoeste");
+
+  const [csv] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Exportar ranking (CSV)" }).click()
+  ]);
+  const linhas = (await readFile(await csv.path(), "utf8")).trimEnd().split("\r\n");
+  expect(linhas).toHaveLength(2);
+  expect(linhas[1]).toContain('"PC-23";"Jacarepaguá";"Zona Sudoeste"');
+
+  await page.getByRole("button", { name: /Simular ponto cego/ }).click();
+  await expect(page.locator('#sim-bairro option[value="Jacarepaguá"]')).toHaveText("Jacarepaguá (Zona Sudoeste)");
 });
 
 test("modal contém o foco nos dois sentidos, fecha com Escape e avisa se não consegue salvar", async ({ page }) => {

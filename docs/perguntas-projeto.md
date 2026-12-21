@@ -60,6 +60,8 @@ O sistema é uma aplicação web estática que cruza quatro fatores de zeladoria
 
 Os 24 pontos iniciais aparecem em 20 bairros; o catálogo tem 21 bairros porque inclui Santa Cruz como opção adicional no simulador.
 
+Jacarepaguá é classificado como **Zona Sudoeste** no catálogo de bairros, no filtro, no ranking e no CSV, conforme a Lei Complementar municipal nº 286/2025 (referência B8).
+
 **Score de Risco (0 a 100):** média ponderada de quatro fatores, cada um convertido para a escala de 0 a 100:
 
 | Fator | Como é convertido para 0–100 | Peso padrão |
@@ -175,3 +177,12 @@ Níveis pelo score exibido (uma casa decimal): **Crítico** ≥ 75, **Alto** de 
 - **Data de acesso:** 18/12/2026
 - **Informação utilizada:** o Leaflet é uma biblioteca JavaScript de código aberto para mapas interativos, usada no mapa da aplicação.
 - **Onde foi utilizada:** Pergunta 3 (tecnologias) e README.
+
+### B8 — Lei Complementar nº 286/2025 — Zona Sudoeste do Rio de Janeiro
+
+- **Autor ou instituição:** Município do Rio de Janeiro
+- **Publicação:** 09/09/2025, Diário Oficial do Município, edição nº 120, p. 3.
+- **Link ou identificação da fonte:** https://doweb.rio.rj.gov.br/apifront/portal/edicoes/pdf_diario/7586/3
+- **Data de acesso:** 20/12/2026
+- **Informação utilizada:** o art. 1º inclui Jacarepaguá na Zona Sudoeste, que abrange bairros das Regiões Administrativas XVI, XXXIV e XXIV na Área de Planejamento 4.
+- **Onde foi utilizada:** Pergunta 3 (classificação territorial) e README.

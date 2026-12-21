@@ -24,12 +24,20 @@ test("ignora simulações malformadas sem descartar os demais pontos válidos", 
   for (const campos of [
     { diasEmAberto: "74" }, { diasEmAberto: 181 }, { reincidencia: -1 }, { indiceRiscoRegiao: 101 },
     { lat: 0 }, { proximidades: ["constructor"] }, { proximidades: [null] },
-    { bairro: "Desconhecido" }, { id: base.pontos[0].id }, { simulado: false }
+    { bairro: "Desconhecido" }, { id: base.pontos[0].id }, { simulado: false }, { zona: null }
   ]) {
     assert.deepEqual(validarSimulados([{ ...valido, ...campos }, valido], base), [valido]);
   }
   assert.deepEqual(validarSimulados([valido, valido], base), [valido]);
   assert.deepEqual(validarSimulados({}, base), []);
+});
+
+test("mantém simulações de Jacarepaguá salvas com a zona anterior", () => {
+  const ponto = base.pontos.find((p) => p.id === "PC-23");
+  assert.equal(ponto.bairro, "Jacarepaguá");
+  assert.equal(ponto.zona, "Zona Sudoeste");
+  const simulado = { ...ponto, id: "SIM-01", simulado: true };
+  assert.deepEqual(validarSimulados([{ ...simulado, zona: "Zona Oeste" }], base), [simulado]);
 });
 
 test("normaliza diacríticos e protege células CSV", () => {

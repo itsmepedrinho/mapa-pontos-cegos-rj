@@ -47,11 +47,16 @@ export async function carregarBase() {
 export function validarSimulados(lista, base) {
   if (!Array.isArray(lista)) return [];
   const ids = new Set(base.pontos.map((p) => p.id));
-  return lista.filter((p) => {
-    if (!pontoValido(p, base.bairros, base.normalizacao.pesosProximidade, true) || ids.has(p.id)) return false;
-    ids.add(p.id);
-    return true;
-  });
+  const zonasPorBairro = new Map(base.bairros.map((b) => [b.nome, b.zona]));
+  const validos = [];
+  for (const p of lista) {
+    if (!objeto(p) || !texto(p.zona) || !zonasPorBairro.has(p.bairro)) continue;
+    const ponto = { ...p, zona: zonasPorBairro.get(p.bairro) };
+    if (!pontoValido(ponto, base.bairros, base.normalizacao.pesosProximidade, true) || ids.has(ponto.id)) continue;
+    ids.add(ponto.id);
+    validos.push(ponto);
+  }
+  return validos;
 }
 
 export function carregarSimulados(base) {

@@ -29,7 +29,7 @@ O **Mapa de Pontos Cegos RJ** propõe priorizar a zeladoria pelo **Score de Risc
 - **Mapa interativo do Rio de Janeiro (`Leaflet`):** 24 pontos fictícios em 20 bairros reais, com marcadores coloridos pela urgência do score exibido (**Crítico** ≥ 75, **Alto** de 50 a menos de 75 e **Moderado** < 50).
 - **Score de Risco transparente:** ao clicar em qualquer ponto no mapa ou no ranking, um painel detalha exatamente quanto cada fator pesou na nota final.
 - **Simulador de pesos em tempo real:** 4 controles deslizantes (*tempo sem manutenção*, *risco contextual da região*, *exposição/fluxo noturno* e *reincidência*), normalizados automaticamente para 100%, que recalculam mapa, KPIs e ranking instantaneamente.
-- **Ranking priorizado e exportação CSV:** filtros por zona, bairro, nível de urgência e busca por texto, além de download em **CSV UTF-8 com BOM** (`;`) pronto para abrir no Excel.
+- **Ranking priorizado e exportação CSV:** filtros por zona, bairro, nível de urgência e busca por texto, além de download em **CSV UTF-8 com BOM** (`;`) pronto para abrir no Excel. Jacarepaguá aparece na **Zona Sudoeste**, conforme a divisão municipal ([referência B8](docs/perguntas-projeto.md#bibliografia)).
 - **Simulação local:** formulário identificado como demonstração fictícia para testar a entrada de um novo ponto no mapa e no ranking, com opção de limpar a simulação.
 - **Metodologia e privacidade na própria tela:** explica a fórmula, o uso de coordenadas aproximadas e as limitações do protótipo.
 
@@ -150,7 +150,7 @@ O projeto contou com assistência do Devin (agente de IA da Cognition AI) na rev
 3. Ajuste os controles do **Simulador de pesos** (e depois clique em **Restaurar pesos padrão**).
 4. Teste os filtros por zona/bairro e clique em **Exportar ranking (CSV)**.
 5. Adicione um ponto em **Simular ponto cego (demo local)** e clique em **Limpar simulação**.
-6. Consulte as respostas completas e a bibliografia (`B1–B7`) em [docs/perguntas-projeto.md](docs/perguntas-projeto.md).
+6. Consulte as respostas completas e a bibliografia (`B1–B8`) em [docs/perguntas-projeto.md](docs/perguntas-projeto.md).
 
 ## Licença
 
