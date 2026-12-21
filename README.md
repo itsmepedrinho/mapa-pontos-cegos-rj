@@ -139,9 +139,9 @@ O projeto contou com assistência do Devin (agente de IA da Cognition AI) na rev
 | **Participante** | Pedro Henrique Lemos Ferreira — Analista de Sistemas Júnior (.NET / Web) |
 | **Tema / Formato** | Segurança Pública · Aplicação web estática publicada na HostGator |
 | **Aplicação online** | [Acessar na HostGator](https://pedrohenriquelemosfe1796844861937.1330400.meusitehostgator.com.br/) |
-| **Versão no repositório** | [Branch main](https://github.com/itsmepedrinho/mapa-pontos-cegos-rj/tree/main) *(registre o commit exato no e-mail de submissão)* |
+| **Versão entregue** | Commit marcado pela tag [`entrega-hackathon`](https://github.com/itsmepedrinho/mapa-pontos-cegos-rj/releases/tag/entrega-hackathon) · [Código-fonte desta versão](https://github.com/itsmepedrinho/mapa-pontos-cegos-rj/tree/entrega-hackathon) |
 | **Pitch** | Descritivo em [docs/perguntas-projeto.md](docs/perguntas-projeto.md) |
-| **Perfil para divulgação** | `[INSERIR LINK DO PERFIL]` |
+| **Perfil para divulgação** | [Pedro Henrique Lemos Ferreira no LinkedIn](https://www.linkedin.com/in/pedro-henrique-lemos-ferreira/) |
 
 ### Roteiro rápido para avaliação
 
