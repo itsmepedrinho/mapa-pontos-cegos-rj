@@ -12,9 +12,11 @@
 
 ![Mapa do Rio de Janeiro e detalhamento do score no desktop](docs/imagens/desktop.png)
 
-| Mapa no celular (390 px) | Ranking no celular (390 px) |
-| --- | --- |
-| ![Ruas e marcadores do mapa do Rio no celular](docs/imagens/mobile-mapa.png) | ![Ranking com rolagem horizontal dentro do cartão no celular](docs/imagens/mobile-ranking.png) |
+![Ruas e marcadores do mapa do Rio no celular em modo retrato](docs/imagens/mobile-mapa.png)
+
+![Tabela Top prioridades para manutenção com as sete colunas visíveis no celular em modo paisagem](docs/imagens/mobile-ranking.png)
+
+*A tabela **Top prioridades para manutenção** está em modo paisagem para exibir todas as colunas. No modo retrato, role a tabela para os lados dentro do cartão para ver as demais colunas.*
 
 ---
 
